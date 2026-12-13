@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="th" data-platform="pegasus">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- A standalone local artifact preview serves SPA fallbacks at nested paths.
+         Keep relative assets in the embedded, relocatable build. -->
+    <script>
+      if (window === window.top && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+        const base = document.createElement('base')
+        base.href = '/'
+        document.head.appendChild(base)
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/pegasus-maintenance-demo/favicon.svg?v=pegasus" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PEGASUS Maintenance — Demo</title>
+    <meta name="claude:search" content="Interactive demo of a factory maintenance management system (CMMS) in Thai and English, with fictional data for a plant of about 200 machines. Visitors switch demo roles and try work requests, work orders, preventive maintenance planning, daily machine checks, spare parts, budget approvals, Kaizen and skill maps. It looks like a business web app with a blue sidebar, dashboards, tables and forms." />
+    <script type="module" crossorigin src="/pegasus-maintenance-demo/assets/index-CzPHoa4p.js"></script>
+    <link rel="stylesheet" crossorigin href="/pegasus-maintenance-demo/assets/index-25ECYBrP.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
