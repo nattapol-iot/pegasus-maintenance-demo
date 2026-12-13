@@ -1,0 +1,1168 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือการใช้งาน PEGASUS Maintenance</title><link rel="stylesheet" href="manual.css"></head>
+<body><nav class="web"><a href="../guide.html">← คู่มือหลัก</a><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a>
+<select id="selectRole" aria-label="เลือกบทบาท"><option value="">ทุกบทบาท</option><option value="OPA">พนักงานผลิต</option><option value="PL">หัวหน้าฝ่ายผลิต</option><option value="T">ช่างซ่อมบำรุง</option><option value="SV">หัวหน้างาน / Planner</option><option value="ST">เจ้าหน้าที่คลัง</option><option value="MG">ผู้จัดการ / Finance</option><option value="AD">ผู้ดูแล / ผู้ประเมิน</option></select>
+<a class="download" href="PEGASUS-Maintenance-TH.pdf" download>↓ ดาวน์โหลด PDF</a></nav>
+<main><section class="cover"><div class="row"><b>PEGASUS　 /　 MAINTENANCE</b><span>คู่มือภาษาไทย　 ·　 ธันวาคม 2569</span></div>
+<h1>คู่มือการใช้งาน<br>PEGASUS Maintenance</h1>
+<p>ตั้งแต่ตรวจเครื่องก่อนเริ่มกะ จนถึงปิดงานและตรวจต้นทุน</p>
+<div class="numbers"><a href="#toc">25 บท</a> <a href="#roles">7 บทบาท</a> <a href="#s01.01">162 ขั้นตอนพร้อมภาพ</a></div>
+<div class="intro"><b>วิธีใช้คู่มือ</b><p>เริ่มที่ <a href="#roles">บทบาทของคุณ</a> หรือ <a href="#toc">สารบัญ</a> แล้วเปิด <a href="https://nattapol-iot.github.io/pegasus-maintenance-demo/#/demo">Demo Center</a> ควบคู่กัน กรอบสีส้มในบางภาพชี้ตำแหน่งที่ต้องกด ให้ใช้เลขเอกสารที่เกิดในรอบของคุณ ตัวอย่างแต่ละบทอาจเริ่มจากข้อมูลคนละชุด</p>
+ใช้เฉพาะข้อมูลสมมติ ระบบเก็บข้อมูลในเบราว์เซอร์ การโหลด Scenario ใหม่หรือ Reset จะล้างข้อมูลทดลอง คู่มือนี้อธิบายการใช้ซอฟต์แวร์เท่านั้น ให้ยึดวิธีปฏิบัติของโรงงานสำหรับงานจริง</div></section>
+<section id="roles"><div class="row"><b>PEGASUS　/　เส้นทางตามบทบาท</b><a href="#toc">สารบัญ</a></div>
+<h2>วันนี้คุณทำหน้าที่อะไร</h2><p>กดเลขบทเพื่อไปยังขั้นแรกของบทบาทนั้นในบทที่เลือก บทที่ 1 และ 25 อธิบายการใช้งานทั่วไปและการเริ่มใหม่</p>
+<div class="role"><div><b>พนักงานผลิต</b><small>U-OPA2</small></div><span>ตรวจเครื่องก่อนใช้ แจ้งเหตุ และตรวจซ้ำ</span><div><a href="#s03.02">03</a><a href="#s04.01">04</a><a href="#s14.01">14</a><a href="#s15.11">15</a></div></div><div class="role"><div><b>หัวหน้าฝ่ายผลิต</b><small>U-PLA</small></div><span>ยืนยันแผน คัดกรอง NG และทบทวน Ready</span><div><a href="#s13.01">13</a><a href="#s15.01">15</a><a href="#s16.01">16</a></div></div><div class="role"><div><b>ช่างซ่อมบำรุง</b><small>U-TA1</small></div><span>รับงาน บันทึกผล ทำ PM และส่งกะ</span><div><a href="#s06.01">06</a><a href="#s09.01">09</a><a href="#s12.01">12</a><a href="#s15.08">15</a><a href="#s18.04">18</a><a href="#s22.01">22</a></div></div><div class="role"><div><b>หัวหน้างาน / Planner</b><small>U-SVA</small></div><span>คัดกรอง จัดคน ตรวจรับ และปิดงาน</span><div><a href="#s01.01">01</a><a href="#s02.01">02</a><a href="#s03.01">03</a><a href="#s04.05">04</a><a href="#s05.01">05</a><a href="#s07.01">07</a><a href="#s08.01">08</a><a href="#s09.07">09</a><a href="#s10.01">10</a><a href="#s11.01">11</a><a href="#s15.06">15</a><a href="#s17.04">17</a><a href="#s18.13">18</a><a href="#s20.03">20</a><a href="#s22.03">22</a><a href="#s23.01">23</a><a href="#s24.01">24</a><a href="#s25.03">25</a></div></div><div class="role"><div><b>เจ้าหน้าที่คลัง</b><small>U-ST1</small></div><span>จ่าย คืน จัดซื้อ และตรวจรับ</span><div><a href="#s18.01">18</a><a href="#s19.01">19</a></div></div><div class="role"><div><b>ผู้จัดการ / Finance</b><small>U-MG1</small></div><span>ตรวจงบ อนุมัติ และวิเคราะห์รายงาน</span><div><a href="#s19.03">19</a><a href="#s20.01">20</a><a href="#s21.01">21</a><a href="#s24.02">24</a></div></div><div class="role"><div><b>ผู้ดูแล / ผู้ประเมิน</b><small>U-AD1</small></div><span>ทบทวนเอกสาร ยืนยันทักษะ และตั้งค่า</span><div><a href="#s16.06">16</a><a href="#s17.01">17</a><a href="#s22.02">22</a><a href="#s25.01">25</a></div></div>
+<footer>เลขบทอ้างอิงตัวอย่างที่ถ่ายไว้ ผู้ใช้บางคนอาจมีสิทธิ์เพิ่มเติมตามหน้าที่<b>หน้า 2</b></footer></section>
+<section id="toc"><div class="row"><b>PEGASUS　/　คู่มือการใช้งาน</b><a href="#roles">บทบาท</a></div>
+<h2>สารบัญ</h2><div class="toc"><a data-no="01" href="#s01.01"><b>01</b> เริ่มต้นและสลับบทบาท<span>4</span></a><a data-no="02" href="#s02.01"><b>02</b> Dashboard และงานเร่งด่วน<span>9</span></a><a data-no="03" href="#s03.01"><b>03</b> ทะเบียนเครื่องจักรและ QR<span>11</span></a><a data-no="04" href="#s04.01"><b>04</b> แจ้งซ่อมและคัดกรอง<span>15</span></a><a data-no="05" href="#s05.01"><b>05</b> ใบสั่งงานและการมอบหมาย<span>23</span></a><a data-no="06" href="#s06.01"><b>06</b> งานของฉันและการบันทึกงาน<span>27</span></a><a data-no="07" href="#s07.01"><b>07</b> ตรวจรับ ปิดงาน และพิมพ์<span>33</span></a><a data-no="08" href="#s08.01"><b>08</b> Backlog และแผนรายสัปดาห์<span>36</span></a><a data-no="09" href="#s09.01"><b>09</b> ส่งมอบงานข้ามกะ<span>40</span></a><a data-no="10" href="#s10.01"><b>10</b> ปัญหาซ้ำและการวิเคราะห์ RCA<span>47</span></a><a data-no="11" href="#s11.01"><b>11</b> แผน PM และการออกใบงาน<span>50</span></a><a data-no="12" href="#s12.01"><b>12</b> การทำ PM และงานแก้ไข<span>61</span></a><a data-no="13" href="#s13.01"><b>13</b> แผนผลิตและการสร้างใบตรวจกะ<span>64</span></a><a data-no="14" href="#s14.01"><b>14</b> Daily Check ก่อนผลิต<span>70</span></a><a data-no="15" href="#s15.01"><b>15</b> ความพร้อมกะและการตรวจซ้ำ<span>77</span></a><a data-no="16" href="#s16.01"><b>16</b> แม่แบบตรวจประจำกะ<span>91</span></a><a data-no="17" href="#s17.01"><b>17</b> เอกสาร SOP และ Drawing<span>97</span></a><a data-no="18" href="#s18.01"><b>18</b> คลังอะไหล่และต้นทุนใบงาน<span>101</span></a><a data-no="19" href="#s19.01"><b>19</b> ขอซื้อ ออก PO และตรวจรับ<span>114</span></a><a data-no="20" href="#s20.01"><b>20</b> งบประมาณและประมาณการ<span>123</span></a><a data-no="21" href="#s21.01"><b>21</b> กล่องอนุมัติ<span>130</span></a><a data-no="22" href="#s22.01"><b>22</b> Skill Map การอบรมและประเมิน<span>132</span></a><a data-no="23" href="#s23.01"><b>23</b> Kaizen และการปรับมาตรฐาน<span>142</span></a><a data-no="24" href="#s24.01"><b>24</b> รายงานและการตรวจสอบย้อนหลัง<span>153</span></a><a data-no="25" href="#s25.01"><b>25</b> ตั้งค่า เวลา และเริ่มใหม่<span>163</span></a></div>
+<footer><span>เลือกชื่อบทเพื่อเปิดขั้นตอน　 /　 ตัวเลขด้านขวาคือหน้าใน PDF</span><b>หน้า 3</b></footer></section>
+<section class="step" id="s01.01" data-role="SV" data-chapter="01">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 01　/　เริ่มต้นและสลับบทบาท　 ·　 ขั้น 1 จาก 5</div>
+ <h2><em>01.01</em> เลือกเหตุการณ์ฝึกใน Demo Center</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดเมนู Demo Center แล้วเลือก Scenario ทดสอบ เริ่มจากข้อ 1 สำหรับงานเสีย หรือ D สำหรับผลตรวจ NG</p><div class="check"><b>จุดตรวจสอบ</b><br>การโหลดชุดใหม่จะแทนข้อมูลที่ทดลองไว้ในเบราว์เซอร์นี้ เก็บผลที่ต้องใช้ก่อนยืนยัน</div></div>
+ <a class="screen" href="images/r53.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r53.jpg" alt="ภาพหน้าจอขั้น 01.01 เลือกเหตุการณ์ฝึกใน Demo Center"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 4 / 165</b></footer></section><section class="step" id="s01.02" data-role="SV" data-chapter="01">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 01　/　เริ่มต้นและสลับบทบาท　 ·　 ขั้น 2 จาก 5</div>
+ <h2><em>01.02</em> เปิดแผงควบคุมจากหน้าที่ใช้อยู่</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>กด Demo Controls มุมขวาบน ตรวจผู้ใช้ วันและกะก่อนโหลดสถานการณ์ แล้วทำตามแถบคำแนะนำ</p><div class="check"><b>จุดตรวจสอบ</b><br>ปุ่มไปขั้นนี้ช่วยเปิดหน้าที่เกี่ยวข้อง ถ้าเปลี่ยนบทบาทเองให้ตรวจชื่อผู้ใช้ก่อนบันทึก</div></div>
+ <a class="screen" href="images/x13.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x13.jpg" alt="ภาพหน้าจอขั้น 01.02 เปิดแผงควบคุมจากหน้าที่ใช้อยู่"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 5 / 165</b></footer></section><section class="step" id="s01.03" data-role="SV" data-chapter="01">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 01　/　เริ่มต้นและสลับบทบาท　 ·　 ขั้น 3 จาก 5</div>
+ <h2><em>01.03</em> เปลี่ยนคนทำงานในเหตุการณ์เดียวกัน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>กดชื่อมุมซ้ายล่าง เลือกผู้ใช้ตามรหัสในคู่มือ บนมือถือให้เปิดเมนูก่อน</p><div class="check"><b>จุดตรวจสอบ</b><br>เมนูและสิทธิ์เปลี่ยนตามคนที่เลือก ข้อมูลใบงานยังอยู่ในเบราว์เซอร์เดิม</div></div>
+ <a class="screen" href="images/x14.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x14.jpg" alt="ภาพหน้าจอขั้น 01.03 เปลี่ยนคนทำงานในเหตุการณ์เดียวกัน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 6 / 165</b></footer></section><section class="step" id="s01.04" data-role="SV" data-chapter="01">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 01　/　เริ่มต้นและสลับบทบาท　 ·　 ขั้น 4 จาก 5</div>
+ <h2><em>01.04</em> ตรวจสิทธิ์เมื่อหาปุ่มไม่เจอ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดบทบาทและสิทธิ์ใน Demo Center ดูผู้รับผิดชอบงานนั้นและขอบเขตการตัดสินใจ</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้าปุ่มปิดอยู่ อ่านเหตุผลก่อนเปลี่ยนผู้ใช้ บางรายการต้องให้คนอื่นตรวจรับ</div></div>
+ <a class="screen" href="images/r55.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r55.jpg" alt="ภาพหน้าจอขั้น 01.04 ตรวจสิทธิ์เมื่อหาปุ่มไม่เจอ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 7 / 165</b></footer></section><section class="step" id="s01.05" data-role="SV" data-chapter="01">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 01　/　เริ่มต้นและสลับบทบาท　 ·　 ขั้น 5 จาก 5</div>
+ <h2><em>01.05</em> ดูว่าใครทำขั้นต่อไป</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เลือกแผนผัง Workflow แล้วเปลี่ยนจากภาพรวมเป็นหัวข้อที่สนใจ เช่น อะไหล่และงบประมาณ</p><div class="check"><b>จุดตรวจสอบ</b><br>ตามลูกศรจากรายการต้นทางไปยังงานถัดไป แล้วใช้เลขเอกสารเดียวกันค้นข้ามหน้า</div></div>
+ <a class="screen" href="images/r54.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r54.jpg" alt="ภาพหน้าจอขั้น 01.05 ดูว่าใครทำขั้นต่อไป"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 8 / 165</b></footer></section><section class="step" id="s02.01" data-role="SV" data-chapter="02">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 02　/　Dashboard และงานเร่งด่วน　 ·　 ขั้น 1 จาก 2</div>
+ <h2><em>02.01</em> ตั้งขอบเขตก่อนอ่านตัวเลข</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เลือกพื้นที่และกะนี้ ตรวจเวลาที่แสดงด้านบน แล้วอ่านเครื่องหยุด งานด่วนที่ยังไม่มีผู้รับ และงานเลยกำหนด</p><div class="check"><b>จุดตรวจสอบ</b><br>ในชุดเริ่มต้นมีเครื่องหยุด 3 เครื่อง อย่ารวมจำนวนใบงานเข้ากับจำนวนเครื่อง</div></div>
+ <a class="screen" href="images/r0.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r0.jpg" alt="ภาพหน้าจอขั้น 02.01 ตั้งขอบเขตก่อนอ่านตัวเลข"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 9 / 165</b></footer></section><section class="step" id="s02.02" data-role="SV" data-chapter="02">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 02　/　Dashboard และงานเร่งด่วน　 ·　 ขั้น 2 จาก 2</div>
+ <h2><em>02.02</em> เปิดรายการเบื้องหลังตัวเลข</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>กดเครื่องหยุดอยู่ ตรวจรหัสเครื่องและเลขใบงานในรายการ จากนั้นเปิดใบงานที่ต้องติดตาม</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้ามีผู้รับแล้วให้ดูขั้นถัดไป ถ้ายังไม่มีให้ไปมอบหมายหรือเปิดวางแผน</div></div>
+ <a class="screen" href="images/x12.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x12.jpg" alt="ภาพหน้าจอขั้น 02.02 เปิดรายการเบื้องหลังตัวเลข"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 10 / 165</b></footer></section><section class="step" id="s03.01" data-role="SV" data-chapter="03">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 03　/　ทะเบียนเครื่องจักรและ QR　 ·　 ขั้น 1 จาก 4</div>
+ <h2><em>03.01</em> จำกัดกลุ่มเครื่องที่ต้องติดตาม</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดทะเบียนเครื่องจักร เลือกสถานะ เช่น หยุด (เสีย) แล้วดูรหัสและไลน์ในตาราง</p><div class="check"><b>จุดตรวจสอบ</b><br>ล้างตัวกรองก่อนค้นทั้งโรงงาน ชุดสาธิตมีเครื่องจักร 200 เครื่อง</div></div>
+ <a class="screen" href="images/r26.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r26.jpg" alt="ภาพหน้าจอขั้น 03.01 จำกัดกลุ่มเครื่องที่ต้องติดตาม"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 11 / 165</b></footer></section><section class="step" id="s03.02" data-role="OPA" data-chapter="03">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 03　/　ทะเบียนเครื่องจักรและ QR　 ·　 ขั้น 2 จาก 4</div>
+ <h2><em>03.02</em> ค้นเครื่องด้วยรหัส</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA2</small>
+ <p>พิมพ์ PRS-M-004 ในช่องค้นหา แล้วเทียบชื่อ Mechanical Press และตำแหน่งก่อนเปิดแถว</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้าไม่พบ ให้ตรวจขีดกลางและตัวกรองพื้นที่ก่อนสร้างรายการใหม่</div></div>
+ <a class="screen" href="images/x15.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x15.jpg" alt="ภาพหน้าจอขั้น 03.02 ค้นเครื่องด้วยรหัส"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 12 / 165</b></footer></section><section class="step" id="s03.03" data-role="SV" data-chapter="03">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 03　/　ทะเบียนเครื่องจักรและ QR　 ·　 ขั้น 3 จาก 4</div>
+ <h2><em>03.03</em> ตรวจประวัติและงานค้างของเครื่อง</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดหน้าเครื่อง PRS-M-004 ดูสถานะ เวลาเริ่มหยุด และใบงานเปิด แล้วเลื่อนดูประวัติที่เกี่ยวข้อง</p><div class="check"><b>จุดตรวจสอบ</b><br>ตัวอย่างมี WO-2612-008 อยู่แล้ว ตรวจอาการเดิมก่อนกดแจ้งซ่อมเครื่องนี้</div></div>
+ <a class="screen" href="images/r27.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r27.jpg" alt="ภาพหน้าจอขั้น 03.03 ตรวจประวัติและงานค้างของเครื่อง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 13 / 165</b></footer></section><section class="step" id="s03.04" data-role="OPA" data-chapter="03">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 03　/　ทะเบียนเครื่องจักรและ QR　 ·　 ขั้น 4 จาก 4</div>
+ <h2><em>03.04</em> เปิดฉลากเพื่อแจ้งซ่อม</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA2</small>
+ <p>เลือก QR จากหน้าเครื่อง ตรวจรหัสใต้ภาพก่อนพิมพ์หรือสแกนจากหน้าเว็บเดโม</p><div class="check"><b>จุดตรวจสอบ</b><br>แบบแจ้งซ่อมควรเลือกเครื่องตรงฉลาก ใช้เบราว์เซอร์เดิมหากต้องการเห็นข้อมูลชุดเดิม</div></div>
+ <a class="screen" href="images/r60.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r60.jpg" alt="ภาพหน้าจอขั้น 03.04 เปิดฉลากเพื่อแจ้งซ่อม"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 14 / 165</b></footer></section><section class="step" id="s04.01" data-role="OPA" data-chapter="04">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 04　/　แจ้งซ่อมและคัดกรอง　 ·　 ขั้น 1 จาก 8</div>
+ <h2><em>04.01</em> ระบุเครื่องในใบแจ้งซ่อม</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA2</small>
+ <p>เปิดแจ้งซ่อม เลือกแจ้งซ่อมใหม่ แล้วค้น CNC-MC-015 หรือใช้ QR ของเครื่องนั้น</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจชื่อ Machining Center เลข 15 และพื้นที่ก่อนระบุอาการ ตัวอย่างนี้คนละเครื่องกับบท QR</div></div>
+ <a class="screen" href="images/r4.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r4.jpg" alt="ภาพหน้าจอขั้น 04.01 ระบุเครื่องในใบแจ้งซ่อม"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 15 / 165</b></footer></section><section class="step" id="s04.02" data-role="OPA" data-chapter="04">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 04　/　แจ้งซ่อมและคัดกรอง　 ·　 ขั้น 2 จาก 8</div>
+ <h2><em>04.02</em> เลือกอาการที่พบ</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA2</small>
+ <p>เลือก Spindle Alarm ในหัวข้ออาการ แล้วเพิ่มรายละเอียดที่สังเกตได้ เช่น เวลาที่พบและข้อความบนหน้าจอ</p><div class="check"><b>จุดตรวจสอบ</b><br>บันทึกสิ่งที่เห็นจริงเพื่อให้หัวหน้างานแยกเหตุซ้ำได้</div></div>
+ <a class="screen" href="images/w1.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w1.jpg" alt="ภาพหน้าจอขั้น 04.02 เลือกอาการที่พบ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 16 / 165</b></footer></section><section class="step" id="s04.03" data-role="OPA" data-chapter="04">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 04　/　แจ้งซ่อมและคัดกรอง　 ·　 ขั้น 3 จาก 8</div>
+ <h2><em>04.03</em> ระบุผลกระทบต่อการผลิต</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA2</small>
+ <p>เลือกไลน์หยุดสำหรับเหตุการณ์ตัวอย่าง ตรวจสถานะเครื่องและเพิ่มภาพประกอบถ้ามี</p><div class="check"><b>จุดตรวจสอบ</b><br>เลือกตามผลกระทบจริง ระดับความเร่งด่วนจะผ่านการคัดกรองอีกครั้ง</div></div>
+ <a class="screen" href="images/w2.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w2.jpg" alt="ภาพหน้าจอขั้น 04.03 ระบุผลกระทบต่อการผลิต"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 17 / 165</b></footer></section><section class="step" id="s04.04" data-role="OPA" data-chapter="04">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 04　/　แจ้งซ่อมและคัดกรอง　 ·　 ขั้น 4 จาก 8</div>
+ <h2><em>04.04</em> ส่งและเก็บเลขแจ้งซ่อม</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA2</small>
+ <p>กดส่งแจ้งซ่อมครั้งเดียว รอหน้ารับเรื่อง แล้วเก็บเลข WR ไว้ติดตามในแท็บของฉัน</p><div class="check"><b>จุดตรวจสอบ</b><br>ตัวอย่างได้ WR-261214-005 เลขอาจเปลี่ยนตามลำดับข้อมูลที่สร้าง</div></div>
+ <a class="screen" href="images/w3.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w3.jpg" alt="ภาพหน้าจอขั้น 04.04 ส่งและเก็บเลขแจ้งซ่อม"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 18 / 165</b></footer></section><section class="step" id="s04.05" data-role="SV" data-chapter="04">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 04　/　แจ้งซ่อมและคัดกรอง　 ·　 ขั้น 5 จาก 8</div>
+ <h2><em>04.05</em> เปิดคิวรอคัดกรอง</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปลี่ยนเป็นหัวหน้างาน เลือกแจ้งซ่อม แล้วเปิดรอคัดกรอง ค้นเลข WR ที่ผู้แจ้งได้รับ</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจผู้แจ้ง เครื่อง อาการ และเวลา ซ้ำกับงานเปิดให้พิจารณาเชื่อมใบเดิม</div></div>
+ <a class="screen" href="images/r3.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r3.jpg" alt="ภาพหน้าจอขั้น 04.05 เปิดคิวรอคัดกรอง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 19 / 165</b></footer></section><section class="step" id="s04.06" data-role="SV" data-chapter="04">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 04　/　แจ้งซ่อมและคัดกรอง　 ·　 ขั้น 6 จาก 8</div>
+ <h2><em>04.06</em> จัดลำดับความสำคัญ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดรายละเอียด WR อ่านผลกระทบและข้อเสนอรายการซ้ำ กรณีตัวอย่างเลือก P1</p><div class="check"><b>จุดตรวจสอบ</b><br>ความเร่งด่วนใช้เรียงคิว ตรวจเงื่อนไขของโรงงานก่อนเลือก</div></div>
+ <a class="screen" href="images/w4.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w4.jpg" alt="ภาพหน้าจอขั้น 04.06 จัดลำดับความสำคัญ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 20 / 165</b></footer></section><section class="step" id="s04.07" data-role="SV" data-chapter="04">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 04　/　แจ้งซ่อมและคัดกรอง　 ·　 ขั้น 7 จาก 8</div>
+ <h2><em>04.07</em> สร้างใบสั่งงานจากคำขอ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เมื่อยืนยันว่าเป็นเหตุใหม่ให้กดสร้างใบงาน ถ้าไม่รับเรื่องให้ระบุเหตุผล</p><div class="check"><b>จุดตรวจสอบ</b><br>รอเลข WO ปรากฏในคำขอเดิม หลีกเลี่ยงการสร้างใบที่สองสำหรับเหตุเดียวกัน</div></div>
+ <a class="screen" href="images/w5.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w5.jpg" alt="ภาพหน้าจอขั้น 04.07 สร้างใบสั่งงานจากคำขอ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 21 / 165</b></footer></section><section class="step" id="s04.08" data-role="SV" data-chapter="04">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 04　/　แจ้งซ่อมและคัดกรอง　 ·　 ขั้น 8 จาก 8</div>
+ <h2><em>04.08</em> ส่งต่อจาก WR ไป WO</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>กดเปิดใบงานจากหน้าคัดกรอง จดเลข WO-2612-031 ของตัวอย่างพร้อมเลข WR</p><div class="check"><b>จุดตรวจสอบ</b><br>ชื่อเครื่องและอาการต้องตรงกับที่แจ้ง ใช้เลข WO นี้ในบทมอบหมายและตรวจรับ</div></div>
+ <a class="screen" href="images/w6.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w6.jpg" alt="ภาพหน้าจอขั้น 04.08 ส่งต่อจาก WR ไป WO"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 22 / 165</b></footer></section><section class="step" id="s05.01" data-role="SV" data-chapter="05">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 05　/　ใบสั่งงานและการมอบหมาย　 ·　 ขั้น 1 จาก 4</div>
+ <h2><em>05.01</em> ค้นงานจากทะเบียนใบสั่งงาน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เลือกใบสั่งงาน ค้นเลข WO หรือรหัสเครื่อง แล้วจำกัดสถานะให้ตรงกับงานที่ต้องติดตาม</p><div class="check"><b>จุดตรวจสอบ</b><br>ดูประเภทงาน ผู้รับผิดชอบ และกำหนด ก่อนเปิดรายละเอียด</div></div>
+ <a class="screen" href="images/r5.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r5.jpg" alt="ภาพหน้าจอขั้น 05.01 ค้นงานจากทะเบียนใบสั่งงาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 23 / 165</b></footer></section><section class="step" id="s05.02" data-role="SV" data-chapter="05">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 05　/　ใบสั่งงานและการมอบหมาย　 ·　 ขั้น 2 จาก 4</div>
+ <h2><em>05.02</em> ตรวจข้อมูลก่อนจัดคน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิด WO ที่สร้างจาก CNC-MC-015 ตรวจความเร่งด่วนและทรัพยากร แล้วกดมอบหมาย/จัดแผน</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้าเป็นงานรออะไหล่หรือรออนุมัติ ให้หาสาเหตุที่ค้างก่อนกำหนดเวลาเริ่ม</div></div>
+ <a class="screen" href="images/w7.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w7.jpg" alt="ภาพหน้าจอขั้น 05.02 ตรวจข้อมูลก่อนจัดคน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 24 / 165</b></footer></section><section class="step" id="s05.03" data-role="SV" data-chapter="05">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 05　/　ใบสั่งงานและการมอบหมาย　 ·　 ขั้น 3 จาก 4</div>
+ <h2><em>05.03</em> เลือกช่างหลักที่ทำงานได้</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดช่องเลือกช่าง ค้น U-TA5 แล้วดูชื่อ ธนา กะ A และระดับทักษะเทียบกับที่งานต้องการ</p><div class="check"><b>จุดตรวจสอบ</b><br>แถวตัวอย่างแสดง CNC 2/2 และว่าง ถ้าติดเงื่อนไขให้เปลี่ยนคนหรือเวลา</div></div>
+ <a class="screen" href="images/w9.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w9.jpg" alt="ภาพหน้าจอขั้น 05.03 เลือกช่างหลักที่ทำงานได้"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 25 / 165</b></footer></section><section class="step" id="s05.04" data-role="SV" data-chapter="05">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 05　/　ใบสั่งงานและการมอบหมาย　 ·　 ขั้น 4 จาก 4</div>
+ <h2><em>05.04</em> ยืนยันการมอบหมาย</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>ตรวจช่วงเวลา ช่างหลัก ผู้ช่วย และข้อความตรวจเงื่อนไข กดบันทึกการมอบหมาย</p><div class="check"><b>จุดตรวจสอบ</b><br>กลับไปดูชื่อช่างบนใบงาน แล้วสลับเป็นช่างคนเดียวกันเพื่อตรวจคิว</div></div>
+ <a class="screen" href="images/w10.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w10.jpg" alt="ภาพหน้าจอขั้น 05.04 ยืนยันการมอบหมาย"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 26 / 165</b></footer></section><section class="step" id="s06.01" data-role="T" data-chapter="06">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 06　/　งานของฉันและการบันทึกงาน　 ·　 ขั้น 1 จาก 6</div>
+ <h2><em>06.01</em> เลือกงานตามลำดับของกะ</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA1</small>
+ <p>เปิดงานของฉัน ตรวจชื่อและกะ เลือกทำตอนนี้ก่อนดูตามแผนวันนี้ งานพัก และงานส่งตรวจรับ</p><div class="check"><b>จุดตรวจสอบ</b><br>ภาพเป็นคิวของ U-TA1 หากทำตามบทก่อนให้เลือก U-TA5 แล้วค้นใบที่ได้รับ</div></div>
+ <a class="screen" href="images/r1.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r1.jpg" alt="ภาพหน้าจอขั้น 06.01 เลือกงานตามลำดับของกะ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 27 / 165</b></footer></section><section class="step" id="s06.02" data-role="T" data-chapter="06">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 06　/　งานของฉันและการบันทึกงาน　 ·　 ขั้น 2 จาก 6</div>
+ <h2><em>06.02</em> รับผิดชอบใบงาน</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>เปิด WO-2612-031 ตรวจเลขเครื่องและผู้รับมอบหมาย กดรับงานเมื่อพร้อมรับผิดชอบ</p><div class="check"><b>จุดตรวจสอบ</b><br>การรับงานบอกหัวหน้าว่ารับทราบแล้ว เวลาทำงานเริ่มเมื่อกดเริ่มงาน</div></div>
+ <a class="screen" href="images/w11.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w11.jpg" alt="ภาพหน้าจอขั้น 06.02 รับผิดชอบใบงาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 28 / 165</b></footer></section><section class="step" id="s06.03" data-role="T" data-chapter="06">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 06　/　งานของฉันและการบันทึกงาน　 ·　 ขั้น 3 จาก 6</div>
+ <h2><em>06.03</em> เริ่มบันทึกเวลา</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>ตรวจเงื่อนไขความพร้อมของใบงาน กดเริ่มงานเมื่อเริ่มปฏิบัติงานจริง</p><div class="check"><b>จุดตรวจสอบ</b><br>สถานะควรเป็นกำลังทำ ถ้ากดไม่ได้ให้อ่านเหตุผลเรื่องแผนหรือการพักงาน</div></div>
+ <a class="screen" href="images/w12.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w12.jpg" alt="ภาพหน้าจอขั้น 06.03 เริ่มบันทึกเวลา"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 29 / 165</b></footer></section><section class="step" id="s06.04" data-role="T" data-chapter="06">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 06　/　งานของฉันและการบันทึกงาน　 ·　 ขั้น 4 จาก 6</div>
+ <h2><em>06.04</em> บันทึก Work Log</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>เปิดแท็บ Work Log ใส่สิ่งที่ตรวจพบและงานที่ทำในช่วงนั้น แล้วกดบันทึก</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจรายการเวลาและชื่อผู้บันทึก ถ้าหยุดรอให้ใช้พักงานและบันทึกเหตุผล</div></div>
+ <a class="screen" href="images/w13.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w13.jpg" alt="ภาพหน้าจอขั้น 06.04 บันทึก Work Log"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 30 / 165</b></footer></section><section class="step" id="s06.05" data-role="T" data-chapter="06">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 06　/　งานของฉันและการบันทึกงาน　 ·　 ขั้น 5 จาก 6</div>
+ <h2><em>06.05</em> ตรวจความครบก่อนส่งงาน</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>ตรวจงานย่อย อะไหล่ และหลักฐานของเลข WO เดิม แล้วกดส่งตรวจรับ</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้าเป็น PM ให้ตอบรายการบังคับและจัดการข้อที่ไม่ผ่านก่อนส่ง</div></div>
+ <a class="screen" href="images/w14.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w14.jpg" alt="ภาพหน้าจอขั้น 06.05 ตรวจความครบก่อนส่งงาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 31 / 165</b></footer></section><section class="step" id="s06.06" data-role="T" data-chapter="06">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 06　/　งานของฉันและการบันทึกงาน　 ·　 ขั้น 6 จาก 6</div>
+ <h2><em>06.06</em> ส่งสรุปให้ผู้ตรวจรับ</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>กรอกผลที่ทำ ผลทดสอบ และข้อจำกัดที่ยังเหลือในช่องสรุป จากนั้นยืนยันส่งตรวจรับ</p><div class="check"><b>จุดตรวจสอบ</b><br>งานย้ายไปกลุ่มส่งตรวจรับแล้ว ให้ผู้ตรวจรับดำเนินการต่อ</div></div>
+ <a class="screen" href="images/w15.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w15.jpg" alt="ภาพหน้าจอขั้น 06.06 ส่งสรุปให้ผู้ตรวจรับ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 32 / 165</b></footer></section><section class="step" id="s07.01" data-role="SV" data-chapter="07">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 07　/　ตรวจรับ ปิดงาน และพิมพ์　 ·　 ขั้น 1 จาก 3</div>
+ <h2><em>07.01</em> ตัดสินผลตรวจรับ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดแท็บตรวจรับ อ่านสรุปและหลักฐาน ระบุความเห็น เลือกคืนเครื่องตามข้อเท็จจริง แล้วตรวจรับหรือส่งกลับแก้ไข</p><div class="check"><b>จุดตรวจสอบ</b><br>การคืนเครื่องยุติเวลาหยุดของเหตุที่เกี่ยวข้อง ปัญหาเชิงลึกอาจยังเปิดอยู่</div></div>
+ <a class="screen" href="images/w16.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w16.jpg" alt="ภาพหน้าจอขั้น 07.01 ตัดสินผลตรวจรับ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 33 / 165</b></footer></section><section class="step" id="s07.02" data-role="SV" data-chapter="07">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 07　/　ตรวจรับ ปิดงาน และพิมพ์　 ·　 ขั้น 2 จาก 3</div>
+ <h2><em>07.02</em> ตรวจต้นทุนและปิดใบงาน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เมื่อตรวจรับแล้ว ให้ตรวจต้นทุนและจัดการยอดจองค้างให้ครบ จากนั้นกดปิดงาน</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจสถานะปิดและประวัติ ถ้าต้นทุนไม่ทราบค่าให้แก้ข้อมูลก่อน ไม่แทนด้วยศูนย์</div></div>
+ <a class="screen" href="images/w17.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w17.jpg" alt="ภาพหน้าจอขั้น 07.02 ตรวจต้นทุนและปิดใบงาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 34 / 165</b></footer></section><section class="step" id="s07.03" data-role="SV" data-chapter="07">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 07　/　ตรวจรับ ปิดงาน และพิมพ์　 ·　 ขั้น 3 จาก 3</div>
+ <h2><em>07.03</em> พิมพ์ใบงานอ้างอิง</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดใบงานที่ต้องการ กดพิมพ์ ตรวจเลข WO ในตัวอย่างก่อนกดพิมพ์ A4 และเลือกเครื่องพิมพ์หรือบันทึก PDF</p><div class="check"><b>จุดตรวจสอบ</b><br>ภาพเป็นตัวอย่าง WO-2612-009 เอกสารนี้แยกจาก PDF คู่มือทั้งเล่ม</div></div>
+ <a class="screen" href="images/r58.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r58.jpg" alt="ภาพหน้าจอขั้น 07.03 พิมพ์ใบงานอ้างอิง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 35 / 165</b></footer></section><section class="step" id="s08.01" data-role="SV" data-chapter="08">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 08　/　Backlog และแผนรายสัปดาห์　 ·　 ขั้น 1 จาก 4</div>
+ <h2><em>08.01</em> แยกงานค้างตามสิ่งที่ต้องทำ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิด Backlog เริ่มจากต้องตัดสินใจด่วน แยกงานติดเงื่อนไขออกจากงานพร้อมจัดแผน แล้วเลือกไปจัดแผนงาน</p><div class="check"><b>จุดตรวจสอบ</b><br>คิวนี้ไม่รวมงานรอตรวจรับ ตรวจอายุจากวันที่สร้างแม้งานผ่านการส่งกะ</div></div>
+ <a class="screen" href="images/r7.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r7.jpg" alt="ภาพหน้าจอขั้น 08.01 แยกงานค้างตามสิ่งที่ต้องทำ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 36 / 165</b></footer></section><section class="step" id="s08.02" data-role="SV" data-chapter="08">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 08　/　Backlog และแผนรายสัปดาห์　 ·　 ขั้น 2 จาก 4</div>
+ <h2><em>08.02</em> อ่านกระดานรายสัปดาห์</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เลือกสัปดาห์ เทียบชั่วโมงที่จองกับกำลังคน แล้วอ่านแถวช่างและคอลัมน์วันกับกะ เปิดงานจาก Backlog หรือย้ายการ์ด</p><div class="check"><b>จุดตรวจสอบ</b><br>ตัวอย่างจอง 44 จาก 810 ชั่วโมง ตรวจปัญหาในแผนแยกจากกำลังรวม สัญลักษณ์ +1 วันหมายถึงจบวันถัดไป</div></div>
+ <a class="screen" href="images/r12.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r12.jpg" alt="ภาพหน้าจอขั้น 08.02 อ่านกระดานรายสัปดาห์"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 37 / 165</b></footer></section><section class="step" id="s08.03" data-role="SV" data-chapter="08">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 08　/　Backlog และแผนรายสัปดาห์　 ·　 ขั้น 3 จาก 4</div>
+ <h2><em>08.03</em> แก้เวลาเริ่มที่อยู่นอกกะ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิด WO-2612-022 เลือก U-TB2 และลองเวลา 21.00 น. ในกะ A อ่านคำเตือนใต้ช่องเวลา</p><div class="check"><b>จุดตรวจสอบ</b><br>ตัวอย่างบันทึกไม่ได้เพราะเวลาอยู่นอกกะ ตรวจวันเริ่มและตารางของช่างก่อนแก้</div></div>
+ <a class="screen" href="images/x0.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x0.jpg" alt="ภาพหน้าจอขั้น 08.03 แก้เวลาเริ่มที่อยู่นอกกะ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 38 / 165</b></footer></section><section class="step" id="s08.04" data-role="SV" data-chapter="08">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 08　/　Backlog และแผนรายสัปดาห์　 ·　 ขั้น 4 จาก 4</div>
+ <h2><em>08.04</em> จัดงานกะกลางคืน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เลือกกะ B ให้ตรงเวลา 21.00 น. ตรวจระยะเวลา 4 ชั่วโมง วันสิ้นสุด ทักษะ และใบรับรองก่อนบันทึก</p><div class="check"><b>จุดตรวจสอบ</b><br>งานจบ 01.00 น. วันถัดไป ตรวจบัตรในแถวช่างและงานของฉันของ U-TB2 หลังบันทึก</div></div>
+ <a class="screen" href="images/x1.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x1.jpg" alt="ภาพหน้าจอขั้น 08.04 จัดงานกะกลางคืน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 39 / 165</b></footer></section><section class="step" id="s09.01" data-role="T" data-chapter="09">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 09　/　ส่งมอบงานข้ามกะ　 ·　 ขั้น 1 จาก 7</div>
+ <h2><em>09.01</em> ตรวจคิวส่งมอบของกะ</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>เปิดส่งมอบงานข้ามกะ เลือกของฉัน แยกงานรอฉันรับช่วงออกจากร่างของฉัน</p><div class="check"><b>จุดตรวจสอบ</b><br>เปิดร่างเดิมก่อนสร้างใหม่ ถ้าต้องส่งงานค้างให้กดสร้างส่งมอบงาน</div></div>
+ <a class="screen" href="images/r10.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r10.jpg" alt="ภาพหน้าจอขั้น 09.01 ตรวจคิวส่งมอบของกะ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 40 / 165</b></footer></section><section class="step" id="s09.02" data-role="T" data-chapter="09">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 09　/　ส่งมอบงานข้ามกะ　 ·　 ขั้น 2 จาก 7</div>
+ <h2><em>09.02</em> สร้างร่างจากใบงานที่ยังเปิด</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>ตรวจทิศทางกะ เลือกใบงานและผู้รับช่วง แล้วสร้างร่าง ทบทวนสภาพเครื่อง งานล่าสุด สิ่งที่รอ และขั้นต่อไป</p><div class="check"><b>จุดตรวจสอบ</b><br>ระบุผู้รับก่อนส่ง บันทึกรายการในร่างแล้วส่งมอบ ตรวจว่าขึ้นรอรับช่วง</div></div>
+ <a class="screen" href="images/x2.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x2.jpg" alt="ภาพหน้าจอขั้น 09.02 สร้างร่างจากใบงานที่ยังเปิด"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 41 / 165</b></footer></section><section class="step" id="s09.03" data-role="T" data-chapter="09">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 09　/　ส่งมอบงานข้ามกะ　 ·　 ขั้น 3 จาก 7</div>
+ <h2><em>09.03</em> หางานที่กะก่อนส่งมา</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>เมื่อเข้ากะใหม่ เปิดงานของฉัน กดเลข HO ในแถบงานรอรับช่วง</p><div class="check"><b>จุดตรวจสอบ</b><br>ตัวอย่างรับงานจากกะ B มายังกะ A ใช้ HO-261214-002 เป็นตัวอย่างฝั่งผู้รับ</div></div>
+ <a class="screen" href="images/r62.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r62.jpg" alt="ภาพหน้าจอขั้น 09.03 หางานที่กะก่อนส่งมา"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 42 / 165</b></footer></section><section class="step" id="s09.04" data-role="T" data-chapter="09">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 09　/　ส่งมอบงานข้ามกะ　 ·　 ขั้น 4 จาก 7</div>
+ <h2><em>09.04</em> ทวนรายละเอียดก่อนรับ</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>ตรวจจากกะ ถึงกะ ผู้ส่ง เลข WO และสิ่งที่ต้องทำต่อ เลื่อนอ่านทุกรายการก่อนรับ</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้าข้อมูลสำคัญขาดให้ขอข้อมูลเพิ่ม งานกะก่อนยังเป็นใบเดิม</div></div>
+ <a class="screen" href="images/r11.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r11.jpg" alt="ภาพหน้าจอขั้น 09.04 ทวนรายละเอียดก่อนรับ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 43 / 165</b></footer></section><section class="step" id="s09.05" data-role="T" data-chapter="09">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 09　/　ส่งมอบงานข้ามกะ　 ·　 ขั้น 5 จาก 7</div>
+ <h2><em>09.05</em> สอบถามผู้ส่งกะ</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>เลือกขอข้อมูลเพิ่ม ระบุใบงานที่สงสัยและคำถาม แล้วส่งข้อความ</p><div class="check"><b>จุดตรวจสอบ</b><br>ให้ผู้ส่งเปิด HO เดิมเพื่อตอบ จากนั้นอ่านคำตอบในประวัติก่อนรับช่วง</div></div>
+ <a class="screen" href="images/x3.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x3.jpg" alt="ภาพหน้าจอขั้น 09.05 สอบถามผู้ส่งกะ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 44 / 165</b></footer></section><section class="step" id="s09.06" data-role="T" data-chapter="09">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 09　/　ส่งมอบงานข้ามกะ　 ·　 ขั้น 6 จาก 7</div>
+ <h2><em>09.06</em> ยืนยันผู้รับผิดชอบใหม่</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>กดรับช่วงงาน ตรวจเลข WO-2612-028 ในหน้าต่างยืนยัน แล้วรับช่วง</p><div class="check"><b>จุดตรวจสอบ</b><br>เปิดงานของฉันเพื่อติดตามต่อ อายุงานและ Downtime นับต่อเนื่อง ฝ่ายผลิตยังต้องตรวจประจำกะ</div></div>
+ <a class="screen" href="images/x4.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x4.jpg" alt="ภาพหน้าจอขั้น 09.06 ยืนยันผู้รับผิดชอบใหม่"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 45 / 165</b></footer></section><section class="step" id="s09.07" data-role="SV" data-chapter="09">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 09　/　ส่งมอบงานข้ามกะ　 ·　 ขั้น 7 จาก 7</div>
+ <h2><em>09.07</em> พิมพ์หลักฐานส่งกะ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดเอกสาร HO แล้วกดพิมพ์ ตรวจวันที่สองกะ ผู้รับ และรายการงานก่อนพิมพ์ A4</p><div class="check"><b>จุดตรวจสอบ</b><br>ใช้เลข HO ค้นเอกสารย้อนหลังและเลข WO ค้นรายละเอียดงานซ่อม</div></div>
+ <a class="screen" href="images/r59.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r59.jpg" alt="ภาพหน้าจอขั้น 09.07 พิมพ์หลักฐานส่งกะ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 46 / 165</b></footer></section><section class="step" id="s10.01" data-role="SV" data-chapter="10">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 10　/　ปัญหาซ้ำและการวิเคราะห์ RCA　 ·　 ขั้น 1 จาก 3</div>
+ <h2><em>10.01</em> เลือกปัญหาที่ต้องติดตาม</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดปัญหา / RCA ค้นเครื่อง PRS-H-003 ดูสถานะและผู้รับผิดชอบ แล้วเปิด PB-0002</p><div class="check"><b>จุดตรวจสอบ</b><br>รวบรวมใบงานที่เป็นอาการเดียวกันเพื่อวิเคราะห์ร่วมกัน</div></div>
+ <a class="screen" href="images/r8.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r8.jpg" alt="ภาพหน้าจอขั้น 10.01 เลือกปัญหาที่ต้องติดตาม"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 47 / 165</b></footer></section><section class="step" id="s10.02" data-role="SV" data-chapter="10">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 10　/　ปัญหาซ้ำและการวิเคราะห์ RCA　 ·　 ขั้น 2 จาก 3</div>
+ <h2><em>10.02</em> ตรวจข้อจำกัดที่ยังใช้อยู่</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>อ่านสถานะปัญหาและสถานะเครื่องแยกกัน ตรวจมาตรการชั่วคราว ผู้ดูแล และกำหนดทบทวน</p><div class="check"><b>จุดตรวจสอบ</b><br>การกลับมาใช้งานได้ยังไม่ยืนยันว่ากำจัดสาเหตุแล้ว เก็บปัญหาไว้จนตรวจผลครบ</div></div>
+ <a class="screen" href="images/r9.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r9.jpg" alt="ภาพหน้าจอขั้น 10.02 ตรวจข้อจำกัดที่ยังใช้อยู่"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 48 / 165</b></footer></section><section class="step" id="s10.03" data-role="SV" data-chapter="10">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 10　/　ปัญหาซ้ำและการวิเคราะห์ RCA　 ·　 ขั้น 3 จาก 3</div>
+ <h2><em>10.03</em> บันทึกสาเหตุและหลักฐาน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เลือกแก้ไขการวิเคราะห์ ระบุอาการ สิ่งที่ตรวจพบ และสาเหตุที่สงสัย ยืนยันเฉพาะที่มีหลักฐาน แล้วบันทึกผลทดสอบ</p><div class="check"><b>จุดตรวจสอบ</b><br>กลับหน้าปัญหาเพื่อติดตามผลหรือสร้าง Kaizen ปิดเมื่อผ่านเกณฑ์และจัดการมาตรการค้างแล้ว</div></div>
+ <a class="screen" href="images/x5.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x5.jpg" alt="ภาพหน้าจอขั้น 10.03 บันทึกสาเหตุและหลักฐาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 49 / 165</b></footer></section><section class="step" id="s11.01" data-role="SV" data-chapter="11">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 11　/　แผน PM และการออกใบงาน　 ·　 ขั้น 1 จาก 11</div>
+ <h2><em>11.01</em> ตรวจแผนเดิมก่อนสร้าง</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดแผน PM แล้วเลือกแท็บแผน PM ตรวจรหัส กลุ่มเครื่อง รอบ และสถานะ เพื่อดูว่ามีแผนครอบคลุมแล้วหรือยัง</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้าต้องการรอบใหม่ของแผนเดิม ให้เปิดแผนก่อนเลือกสร้างแผนใหม่</div></div>
+ <a class="screen" href="images/r17.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r17.jpg" alt="ภาพหน้าจอขั้น 11.01 ตรวจแผนเดิมก่อนสร้าง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 50 / 165</b></footer></section><section class="step" id="s11.02" data-role="SV" data-chapter="11">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 11　/　แผน PM และการออกใบงาน　 ·　 ขั้น 2 จาก 11</div>
+ <h2><em>11.02</em> กำหนดเจ้าของและ Checklist</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>กดสร้างแผน PM ใส่ชื่อ รหัส ผู้รับผิดชอบ เทมเพลตและเอกสารอ้างอิง เลือกเครื่องกับเงื่อนไขสร้างรอบ</p><div class="check"><b>จุดตรวจสอบ</b><br>ใบงานจะอ้างฉบับที่มีผลตอนออกใบงาน ตรวจเครื่องทุกตัวก่อนบันทึก</div></div>
+ <a class="screen" href="images/r19.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r19.jpg" alt="ภาพหน้าจอขั้น 11.02 กำหนดเจ้าของและ Checklist"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 51 / 165</b></footer></section><section class="step" id="s11.03" data-role="SV" data-chapter="11">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 11　/　แผน PM และการออกใบงาน　 ·　 ขั้น 3 จาก 11</div>
+ <h2><em>11.03</em> ประมาณทรัพยากรต่อรอบ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>ระบุชั่วโมง จำนวนคน ทักษะ อะไหล่ เกณฑ์ตรวจรับ และความจำเป็นต้องหยุดเครื่อง ดูตัวอย่างรอบแล้วกดสร้างแผน</p><div class="check"><b>จุดตรวจสอบ</b><br>งาน 3 ชั่วโมงใช้ 2 คนคิดเป็น 6 ชั่วโมงแรงงาน ค่าวัสดุในแผนยังเป็นประมาณการ</div></div>
+ <a class="screen" href="images/x18.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x18.jpg" alt="ภาพหน้าจอขั้น 11.03 ประมาณทรัพยากรต่อรอบ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 52 / 165</b></footer></section><section class="step" id="s11.04" data-role="SV" data-chapter="11">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 11　/　แผน PM และการออกใบงาน　 ·　 ขั้น 4 จาก 11</div>
+ <h2><em>11.04</em> ทบทวนเงื่อนไขถึงก่อนทำก่อน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดแผน PM-PRS-A เทียบรอบรายเดือนกับจำนวนรอบเครื่อง อ่านจำนวนเครื่องและรายการที่ยังไม่เสร็จ</p><div class="check"><b>จุดตรวจสอบ</b><br>เมื่อกำหนดทั้งเวลาและมิเตอร์ ให้ดูเงื่อนไขที่ถึงก่อนเพื่อวางแผน</div></div>
+ <a class="screen" href="images/r18.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r18.jpg" alt="ภาพหน้าจอขั้น 11.04 ทบทวนเงื่อนไขถึงก่อนทำก่อน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 53 / 165</b></footer></section><section class="step" id="s11.05" data-role="SV" data-chapter="11">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 11　/　แผน PM และการออกใบงาน　 ·　 ขั้น 5 จาก 11</div>
+ <h2><em>11.05</em> สร้างรอบ PM ตามขอบเขตเวลา</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>กดสร้าง/ขยาย Occurrence ตรวจจำนวนรายการที่สร้างกับวันสิ้นสุดช่วงแผน</p><div class="check"><b>จุดตรวจสอบ</b><br>ผล 0 รายการพร้อมข้อความว่ารอบครบแล้ว หมายถึงไม่มีรอบใหม่ให้เพิ่ม จึงไม่ต้องกดซ้ำ</div></div>
+ <a class="screen" href="images/x11.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x11.jpg" alt="ภาพหน้าจอขั้น 11.05 สร้างรอบ PM ตามขอบเขตเวลา"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 54 / 165</b></footer></section><section class="step" id="s11.06" data-role="SV" data-chapter="11">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 11　/　แผน PM และการออกใบงาน　 ·　 ขั้น 6 จาก 11</div>
+ <h2><em>11.06</em> จัดสมดุลแผนรายปี</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เลือกมุมมองรายปี ระบุประเภทเครื่องและฐานวันที่ ดูเดือนที่มีจำนวนงานและภาระช่างสูง</p><div class="check"><b>จุดตรวจสอบ</b><br>ใช้ข้อมูลนี้วางกำลังคนล่วงหน้า เลือกเดือนที่ต้องการตรวจต่อ</div></div>
+ <a class="screen" href="images/r13.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r13.jpg" alt="ภาพหน้าจอขั้น 11.06 จัดสมดุลแผนรายปี"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 55 / 165</b></footer></section><section class="step" id="s11.07" data-role="SV" data-chapter="11">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 11　/　แผน PM และการออกใบงาน　 ·　 ขั้น 7 จาก 11</div>
+ <h2><em>11.07</em> ตรวจวันนัดรายเดือน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>สลับรายเดือน เลือกเดือนและแผน แล้วเปรียบเทียบวันครบกำหนดกับวันนัดหรือวันทำจริง</p><div class="check"><b>จุดตรวจสอบ</b><br>ทุกมุมมองใช้รอบชุดเดียวกัน อย่ารวมยอดรายปีและรายเดือนเข้าด้วยกัน</div></div>
+ <a class="screen" href="images/r14.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r14.jpg" alt="ภาพหน้าจอขั้น 11.07 ตรวจวันนัดรายเดือน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 56 / 165</b></footer></section><section class="step" id="s11.08" data-role="SV" data-chapter="11">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 11　/　แผน PM และการออกใบงาน　 ·　 ขั้น 8 จาก 11</div>
+ <h2><em>11.08</em> เลือกรอบในสัปดาห์และกะ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เลือกมุมมองรายสัปดาห์/กะ ใช้ฐานวันนัดเพื่อหาเครื่อง CNC-MC-005 ในกะ A แล้วเปิดการ์ด</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจรหัสแผนและวันที่ก่อนเลือกออกใบงานหรือเปิดใบงานเดิม</div></div>
+ <a class="screen" href="images/r15.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r15.jpg" alt="ภาพหน้าจอขั้น 11.08 เลือกรอบในสัปดาห์และกะ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 57 / 165</b></footer></section><section class="step" id="s11.09" data-role="SV" data-chapter="11">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 11　/　แผน PM และการออกใบงาน　 ·　 ขั้น 9 จาก 11</div>
+ <h2><em>11.09</em> แยกรอบ PM ออกจากใบงาน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>ตรวจวันครบกำหนดเดิมกับวันนัด ถ้ายังไม่มีใบงานให้เลือกออกใบงาน จากนั้นจัดช่างที่แผนรายสัปดาห์</p><div class="check"><b>จุดตรวจสอบ</b><br>ภาพแสดงรอบที่ออกใบงานแล้ว ให้ตามเลข WO เดิมไปทำ Checklist</div></div>
+ <a class="screen" href="images/x10.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x10.jpg" alt="ภาพหน้าจอขั้น 11.09 แยกรอบ PM ออกจากใบงาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 58 / 165</b></footer></section><section class="step" id="s11.10" data-role="SV" data-chapter="11">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 11　/　แผน PM และการออกใบงาน　 ·　 ขั้น 10 จาก 11</div>
+ <h2><em>11.10</em> เลื่อนรอบที่ยังไม่เริ่ม</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>กดเลื่อน กำหนดวันใหม่และเหตุผล ทวนผลกระทบก่อนยืนยัน แล้วกลับไปจัดแผนให้ทีมอีกครั้ง</p><div class="check"><b>จุดตรวจสอบ</b><br>กำหนดเดิมยังใช้วัดความตรงเวลา งานที่เสียคิวเดิมจะรอจัดแผนใหม่</div></div>
+ <a class="screen" href="images/x9.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x9.jpg" alt="ภาพหน้าจอขั้น 11.10 เลื่อนรอบที่ยังไม่เริ่ม"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 59 / 165</b></footer></section><section class="step" id="s11.11" data-role="SV" data-chapter="11">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 11　/　แผน PM และการออกใบงาน　 ·　 ขั้น 11 จาก 11</div>
+ <h2><em>11.11</em> ติดตาม PM ที่เกินกำหนด</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดรายการและเลือกเลยกำหนด ตรวจรหัสเครื่อง วันเดิม จำนวนวันที่เกิน และผู้รับผิดชอบ</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจว่าออก WO แล้วหรือยัง ก่อนเร่งงานหรือกำหนดวันนัดใหม่</div></div>
+ <a class="screen" href="images/r16.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r16.jpg" alt="ภาพหน้าจอขั้น 11.11 ติดตาม PM ที่เกินกำหนด"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 60 / 165</b></footer></section><section class="step" id="s12.01" data-role="T" data-chapter="12">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 12　/　การทำ PM และงานแก้ไข　 ·　 ขั้น 1 จาก 3</div>
+ <h2><em>12.01</em> เปิดงาน PM ของช่าง</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA1</small>
+ <p>จากงานของฉัน เปิด WO-2612-009 เทียบเครื่อง CNC-MC-005 กับแผนและรายการย่อย</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจสถานะพร้อมและเอกสารฉบับที่ผูกกับใบนี้ก่อนเริ่ม</div></div>
+ <a class="screen" href="images/r2.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r2.jpg" alt="ภาพหน้าจอขั้น 12.01 เปิดงาน PM ของช่าง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 61 / 165</b></footer></section><section class="step" id="s12.02" data-role="T" data-chapter="12">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 12　/　การทำ PM และงานแก้ไข　 ·　 ขั้น 2 จาก 3</div>
+ <h2><em>12.02</em> เริ่มใบงาน PM</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA1</small>
+ <p>กดเริ่มงานบนใบงานที่มอบหมายแล้ว เปิดแท็บ Checklist และอ่านหน่วยกับเกณฑ์แต่ละข้อ</p><div class="check"><b>จุดตรวจสอบ</b><br>ข้อที่ต้องบันทึกค่าตัวเลขให้ใส่ค่าที่ตรวจได้ ช่องที่ยังไม่ตอบต้องแยกจากค่าศูนย์</div></div>
+ <a class="screen" href="images/w18.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w18.jpg" alt="ภาพหน้าจอขั้น 12.02 เริ่มใบงาน PM"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 62 / 165</b></footer></section><section class="step" id="s12.03" data-role="T" data-chapter="12">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 12　/　การทำ PM และงานแก้ไข　 ·　 ขั้น 3 จาก 3</div>
+ <h2><em>12.03</em> แยกงานแก้ไขจากผล PM</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA1</small>
+ <p>บันทึกผลแต่ละข้อ เมื่อพบข้อไม่ผ่านให้บันทึกรายละเอียดแล้วกดสร้างใบงานแก้ไขข้างข้อนั้น</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจเลขใบแก้ไขที่อ้างกลับมายังข้อเดิม ตอบรายการบังคับให้ครบก่อนส่งตรวจรับตามบทตรวจรับ</div></div>
+ <a class="screen" href="images/w19.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w19.jpg" alt="ภาพหน้าจอขั้น 12.03 แยกงานแก้ไขจากผล PM"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 63 / 165</b></footer></section><section class="step" id="s13.01" data-role="PL" data-chapter="13">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 13　/　แผนผลิตและการสร้างใบตรวจกะ　 ·　 ขั้น 1 จาก 6</div>
+ <h2><em>13.01</em> กำหนดฐานเครื่องที่ต้องตรวจ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>เปิดแผนการผลิต เลือกวันที่เริ่มกะและกะ A หรือ B แยกผลิตจริง รอยืนยัน ไม่มีแผน และยกเว้น</p><div class="check"><b>จุดตรวจสอบ</b><br>เครื่องที่ไม่ทราบแผนต้องติดตามก่อนสรุปยอด ระบบไม่คัดลอกผลกะก่อน</div></div>
+ <a class="screen" href="images/r23.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r23.jpg" alt="ภาพหน้าจอขั้น 13.01 กำหนดฐานเครื่องที่ต้องตรวจ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 64 / 165</b></footer></section><section class="step" id="s13.02" data-role="PL" data-chapter="13">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 13　/　แผนผลิตและการสร้างใบตรวจกะ　 ·　 ขั้น 2 จาก 6</div>
+ <h2><em>13.02</em> ยืนยันแผนที่ตรวจทานแล้ว</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>ตรวจรายการรอยืนยันก่อนกดยืนยันแผนที่รอยืนยัน แล้วอ่านยอดต้องตรวจใหม่</p><div class="check"><b>จุดตรวจสอบ</b><br>ภาพตัวอย่างหลังยืนยัน 4 รายการ ยอดต้องตรวจเพิ่มจาก 39 เป็น 43 แต่ยังมีเครื่องไม่ทราบแผน</div></div>
+ <a class="screen" href="images/x17.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x17.jpg" alt="ภาพหน้าจอขั้น 13.02 ยืนยันแผนที่ตรวจทานแล้ว"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 65 / 165</b></footer></section><section class="step" id="s13.03" data-role="PL" data-chapter="13">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 13　/　แผนผลิตและการสร้างใบตรวจกะ　 ·　 ขั้น 3 จาก 6</div>
+ <h2><em>13.03</em> เพิ่มเครื่องระหว่างกะ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>ค้น GEN-GR-001 แล้วเปิดแถวในตารางแผนของกะปัจจุบัน ตรวจวันและเครื่องก่อนแก้ไข</p><div class="check"><b>จุดตรวจสอบ</b><br>กรณีนี้ฝึกเพิ่มเครื่องกลางกะ จึงควรตรวจเวลาครบกำหนดหลังบันทึก</div></div>
+ <a class="screen" href="images/d35.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d35.jpg" alt="ภาพหน้าจอขั้น 13.03 เพิ่มเครื่องระหว่างกะ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 66 / 165</b></footer></section><section class="step" id="s13.04" data-role="PL" data-chapter="13">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 13　/　แผนผลิตและการสร้างใบตรวจกะ　 ·　 ขั้น 4 จาก 6</div>
+ <h2><em>13.04</em> กำหนดผู้ตรวจให้ตรงเครื่อง</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>เลือกมีแผนใช้งาน (ยืนยัน) ใส่เวลาเริ่มที่วางแผนไว้ ค้นผู้ตรวจ U-OPA2 แล้วเลือกมานพ</p><div class="check"><b>จุดตรวจสอบ</b><br>ผู้ตรวจต้องอยู่ในกะและรับผิดชอบเครื่องที่กำหนด</div></div>
+ <a class="screen" href="images/d39.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d39.jpg" alt="ภาพหน้าจอขั้น 13.04 กำหนดผู้ตรวจให้ตรงเครื่อง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 67 / 165</b></footer></section><section class="step" id="s13.05" data-role="PL" data-chapter="13">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 13　/　แผนผลิตและการสร้างใบตรวจกะ　 ·　 ขั้น 5 จาก 6</div>
+ <h2><em>13.05</em> บันทึกและตามใบตรวจ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>กดบันทึกแผน ตรวจว่าเกิดใบตรวจของเครื่องกับกะนั้น แล้วเปลี่ยนเป็นผู้ตรวจ</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้ายังไม่มีใบให้ตรวจสถานะแผนและ Policy ก่อนใช้สร้างใบตรวจที่ขาด</div></div>
+ <a class="screen" href="images/d40.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d40.jpg" alt="ภาพหน้าจอขั้น 13.05 บันทึกและตามใบตรวจ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 68 / 165</b></footer></section><section class="step" id="s13.06" data-role="PL" data-chapter="13">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 13　/　แผนผลิตและการสร้างใบตรวจกะ　 ·　 ขั้น 6 จาก 6</div>
+ <h2><em>13.06</em> เติมเฉพาะรายการที่ขาด</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>กลับมาในบทบาทหัวหน้าฝ่ายผลิต กดสร้างใบตรวจที่ขาด แล้วตรวจผลจำนวนใบที่เพิ่ม</p><div class="check"><b>จุดตรวจสอบ</b><br>การกดซ้ำในรอบเดิมไม่ควรเพิ่มจำนวนใบซ้ำ เทียบกับความพร้อมประจำกะ</div></div>
+ <a class="screen" href="images/d51.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d51.jpg" alt="ภาพหน้าจอขั้น 13.06 เติมเฉพาะรายการที่ขาด"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 69 / 165</b></footer></section><section class="step" id="s14.01" data-role="OPA" data-chapter="14">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 14　/　Daily Check ก่อนผลิต　 ·　 ขั้น 1 จาก 7</div>
+ <h2><em>14.01</em> ตรวจงานที่ได้รับในกะ</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA3</small>
+ <p>เปิด Daily Check ก่อนผลิต ดูกะ วันทำงาน รายการค้าง และกำหนดของแต่ละเครื่อง</p><div class="check"><b>จุดตรวจสอบ</b><br>ตัวอย่าง U-OPA3 มีงานค้าง 2 ใบ ใช้ผู้ตรวจที่ตรงกับเครื่องของตนเสมอ</div></div>
+ <a class="screen" href="images/r20.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r20.jpg" alt="ภาพหน้าจอขั้น 14.01 ตรวจงานที่ได้รับในกะ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 70 / 165</b></footer></section><section class="step" id="s14.02" data-role="OPA" data-chapter="14">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 14　/　Daily Check ก่อนผลิต　 ·　 ขั้น 2 จาก 7</div>
+ <h2><em>14.02</em> เริ่มตรวจใบของเครื่องที่เลือก</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA4</small>
+ <p>ตัวอย่างต่อไปใช้ U-OPA4 เปิด PRS-H-001 ตรวจรหัสใบ วันเริ่มกะและผู้ตรวจ แล้วกดเริ่มตรวจ</p><div class="check"><b>จุดตรวจสอบ</b><br>ระบบแสดงสถานะกำลังตรวจและรายการตามแม่แบบที่ผูกไว้</div></div>
+ <a class="screen" href="images/d3.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d3.jpg" alt="ภาพหน้าจอขั้น 14.02 เริ่มตรวจใบของเครื่องที่เลือก"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 71 / 165</b></footer></section><section class="step" id="s14.03" data-role="OPA" data-chapter="14">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 14　/　Daily Check ก่อนผลิต　 ·　 ขั้น 3 จาก 7</div>
+ <h2><em>14.03</em> บันทึกผลผิดปกติ</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA4</small>
+ <p>เลือก NG สำหรับข้อที่พบปัญหา ระบุสิ่งผิดปกติและแนบหลักฐานตามที่ฟอร์มกำหนด</p><div class="check"><b>จุดตรวจสอบ</b><br>กรณี Critical ให้ส่งต่อหัวหน้าตามขั้นตอนโรงงาน การกดปุ่มเป็นการบันทึกข้อมูลเท่านั้น</div></div>
+ <a class="screen" href="images/d4.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d4.jpg" alt="ภาพหน้าจอขั้น 14.03 บันทึกผลผิดปกติ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 72 / 165</b></footer></section><section class="step" id="s14.04" data-role="OPA" data-chapter="14">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 14　/　Daily Check ก่อนผลิต　 ·　 ขั้น 4 จาก 7</div>
+ <h2><em>14.04</em> บันทึกร่างเมื่อยังตรวจไม่ครบ</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA4</small>
+ <p>ตอบข้ออื่นตามผลจริง ระบุตัวเลขพร้อมหน่วย ใช้ N/A เฉพาะที่อนุญาตและให้เหตุผล กดบันทึก Draft</p><div class="check"><b>จุดตรวจสอบ</b><br>กลับมาเปิดใบเดิมเพื่อทำต่อ ร่างไม่ถูกนับเป็นใบที่ส่งแล้ว</div></div>
+ <a class="screen" href="images/d9.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d9.jpg" alt="ภาพหน้าจอขั้น 14.04 บันทึกร่างเมื่อยังตรวจไม่ครบ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 73 / 165</b></footer></section><section class="step" id="s14.05" data-role="OPA" data-chapter="14">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 14　/　Daily Check ก่อนผลิต　 ·　 ขั้น 5 จาก 7</div>
+ <h2><em>14.05</em> ส่งผลตรวจของกะ</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA4</small>
+ <p>ตรวจรายการที่ยังขาดกับหลักฐานของข้อ NG แก้ให้ครบก่อนกดส่งผลตรวจและยืนยัน</p><div class="check"><b>จุดตรวจสอบ</b><br>ใบที่ส่งอาจมีผล NG ได้ ดูผลตรวจ สถานะความพร้อม และเวลาส่งแยกกัน</div></div>
+ <a class="screen" href="images/d10.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d10.jpg" alt="ภาพหน้าจอขั้น 14.05 ส่งผลตรวจของกะ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 74 / 165</b></footer></section><section class="step" id="s14.06" data-role="OPA" data-chapter="14">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 14　/　Daily Check ก่อนผลิต　 ·　 ขั้น 6 จาก 7</div>
+ <h2><em>14.06</em> ตรวจกรณีได้รับงานเพิ่มกลางกะ</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA2</small>
+ <p>สลับเป็น U-OPA2 เปิด GEN-GR-001 จากรายการที่เกิดหลังเพิ่มแผน ตรวจเวลาครบกำหนด</p><div class="check"><b>จุดตรวจสอบ</b><br>แม้กำหนดผ่านแล้วให้บันทึกตามเวลาจริง ประวัติล่าช้ายังคงอยู่</div></div>
+ <a class="screen" href="images/d41.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d41.jpg" alt="ภาพหน้าจอขั้น 14.06 ตรวจกรณีได้รับงานเพิ่มกลางกะ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 75 / 165</b></footer></section><section class="step" id="s14.07" data-role="OPA" data-chapter="14">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 14　/　Daily Check ก่อนผลิต　 ·　 ขั้น 7 จาก 7</div>
+ <h2><em>14.07</em> ยืนยันเมื่อผลครบทุกข้อ</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA2</small>
+ <p>เมื่อบันทึกผลตัวอย่างครบ ให้ทวนหน้าต่างยืนยันแล้วกดส่งผลตรวจ</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจสถานะส่งแล้วและผล Ready ตามนโยบายของเครื่อง ถ้ารอทบทวนให้หัวหน้าดำเนินการต่อ</div></div>
+ <a class="screen" href="images/d50.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d50.jpg" alt="ภาพหน้าจอขั้น 14.07 ยืนยันเมื่อผลครบทุกข้อ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 76 / 165</b></footer></section><section class="step" id="s15.01" data-role="PL" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 1 จาก 14</div>
+ <h2><em>15.01</em> อ่านตัวเลขของกะเดียวกัน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>เปิดความพร้อมประจำกะ ตรวจวันและกะ แล้วเทียบจำนวนส่งแล้ว ตรงเวลา และ NG ค้าง</p><div class="check"><b>จุดตรวจสอบ</b><br>ตัวอย่างส่ง 23 จาก 39 ใบ คิดเป็น 59% ตัวเลขนี้วัดการส่งเท่านั้น</div></div>
+ <a class="screen" href="images/r22.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r22.jpg" alt="ภาพหน้าจอขั้น 15.01 อ่านตัวเลขของกะเดียวกัน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 77 / 165</b></footer></section><section class="step" id="s15.02" data-role="PL" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 2 จาก 14</div>
+ <h2><em>15.02</em> เปิดรายการ NG</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>กดยอด NG เพื่อดูเครื่องและรายการผิดปกติ เลือกใบที่ต้องคัดกรอง</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจว่ามี Finding และงานซ่อมที่เกี่ยวข้องแล้วหรือยัง</div></div>
+ <a class="screen" href="images/d1.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d1.jpg" alt="ภาพหน้าจอขั้น 15.02 เปิดรายการ NG"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 78 / 165</b></footer></section><section class="step" id="s15.03" data-role="PL" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 3 จาก 14</div>
+ <h2><em>15.03</em> อ่านสถานะ Hold</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>เปิดตัวอย่าง PRS-M-002 สังเกตว่าส่งผลแล้วและตรงเวลา แต่ผลยังเป็น NG และระงับใช้</p><div class="check"><b>จุดตรวจสอบ</b><br>อย่านับเป็นเครื่องพร้อมจากเวลาส่งเพียงอย่างเดียว</div></div>
+ <a class="screen" href="images/r21.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r21.jpg" alt="ภาพหน้าจอขั้น 15.03 อ่านสถานะ Hold"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 79 / 165</b></footer></section><section class="step" id="s15.04" data-role="PL" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 4 จาก 14</div>
+ <h2><em>15.04</em> แยกประวัติออกจากงานที่แก้ปัญหา</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>ที่ PRS-H-001 เปิดคัดกรองแบบอื่นและดูใบงานที่มีอยู่ ถ้าเลือก WO ปิดเก่าจะใช้ได้เพียงประกอบประวัติ</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้าไม่มีงานเปิดที่ตรงเหตุ ให้สร้างใบแจ้งซ่อมใหม่ ผลเก่ายังไม่ปลด Hold</div></div>
+ <a class="screen" href="images/d14.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d14.jpg" alt="ภาพหน้าจอขั้น 15.04 แยกประวัติออกจากงานที่แก้ปัญหา"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 80 / 165</b></footer></section><section class="step" id="s15.05" data-role="PL" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 5 จาก 14</div>
+ <h2><em>15.05</em> เปิดงานจาก Finding</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>เลือกแจ้งซ่อมใหม่ ระบุสภาพเครื่องตามข้อเท็จจริง ใส่หมายเหตุ แล้วกดยืนยัน</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจเลข WR ที่เชื่อมกลับมาหาใบตรวจ หลีกเลี่ยงการแจ้งเพิ่มจากหน้าว่าง</div></div>
+ <a class="screen" href="images/d16.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d16.jpg" alt="ภาพหน้าจอขั้น 15.05 เปิดงานจาก Finding"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 81 / 165</b></footer></section><section class="step" id="s15.06" data-role="SV" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 6 จาก 14</div>
+ <h2><em>15.06</em> ออกใบงานสำหรับเหตุ NG</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>หัวหน้างานเปิด WR จาก Finding ตรวจรหัส PRS-H-001 ให้ลำดับความสำคัญ แล้วสร้างใบงาน</p><div class="check"><b>จุดตรวจสอบ</b><br>ตัวอย่างนี้ใช้ข้อมูลคนละชุดกับงาน CNC เลขที่เกิดใหม่จึงอาจซ้ำข้ามชุดฝึก</div></div>
+ <a class="screen" href="images/d18.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d18.jpg" alt="ภาพหน้าจอขั้น 15.06 ออกใบงานสำหรับเหตุ NG"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 82 / 165</b></footer></section><section class="step" id="s15.07" data-role="SV" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 7 จาก 14</div>
+ <h2><em>15.07</em> ส่งงานให้ทีมซ่อม</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เลือกช่าง U-TA2 ที่มีทักษะตรงกับเครื่อง ตรวจข้อจำกัดแล้วกดบันทึกการมอบหมาย</p><div class="check"><b>จุดตรวจสอบ</b><br>ตามเลข WO ที่มาจาก Finding เดิมตลอดจนตรวจรับ</div></div>
+ <a class="screen" href="images/d22.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d22.jpg" alt="ภาพหน้าจอขั้น 15.07 ส่งงานให้ทีมซ่อม"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 83 / 165</b></footer></section><section class="step" id="s15.08" data-role="T" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 8 จาก 14</div>
+ <h2><em>15.08</em> บันทึกผลแก้ไขตามใบงาน</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA2</small>
+ <p>ช่างเปิดงานที่ได้รับ เริ่มงาน แล้วบันทึกสิ่งที่พบ สิ่งที่แก้และผลตรวจใน Work Log</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจว่าบันทึกถูกใบก่อนส่งหลักฐานให้หัวหน้างาน</div></div>
+ <a class="screen" href="images/d24.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d24.jpg" alt="ภาพหน้าจอขั้น 15.08 บันทึกผลแก้ไขตามใบงาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 84 / 165</b></footer></section><section class="step" id="s15.09" data-role="T" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 9 จาก 14</div>
+ <h2><em>15.09</em> ส่งผลงานให้ตรวจรับ</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA2</small>
+ <p>กดส่งตรวจรับ สรุปผลการทำงานและการทดสอบที่เกี่ยวข้องกับ Finding แล้วส่ง</p><div class="check"><b>จุดตรวจสอบ</b><br>สถานะจะเข้าสู่ขั้นตรวจรับ ผู้ตรวจเครื่องยังต้องรอหลักฐานที่ยืนยันแล้ว</div></div>
+ <a class="screen" href="images/d26.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d26.jpg" alt="ภาพหน้าจอขั้น 15.09 ส่งผลงานให้ตรวจรับ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 85 / 165</b></footer></section><section class="step" id="s15.10" data-role="SV" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 10 จาก 14</div>
+ <h2><em>15.10</em> ยืนยันหลักฐานจากงานซ่อม</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>หัวหน้างานทบทวนหลักฐาน กดตรวจรับเมื่อผ่าน หรือส่งกลับหากยังแก้ไม่ครบ จากนั้นตรวจต้นทุนเพื่อปิดงาน</p><div class="check"><b>จุดตรวจสอบ</b><br>กลับใบตรวจเดิมเพื่อดูสิทธิ์ตรวจซ้ำ ผล NG ครั้งแรกยังคงอยู่</div></div>
+ <a class="screen" href="images/d27.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d27.jpg" alt="ภาพหน้าจอขั้น 15.10 ยืนยันหลักฐานจากงานซ่อม"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 86 / 165</b></footer></section><section class="step" id="s15.11" data-role="OPA" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 11 จาก 14</div>
+ <h2><em>15.11</em> เริ่ม Recheck จากใบเดิม</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA4</small>
+ <p>ผู้ตรวจเปิดใบ PRS-H-001 ที่มีหลักฐานแก้ไขแล้ว กดตรวจซ้ำ</p><div class="check"><b>จุดตรวจสอบ</b><br>หากปุ่มยังไม่พร้อม ให้ตรวจการเชื่อมโยง WO และผลตรวจรับกับหัวหน้า</div></div>
+ <a class="screen" href="images/d29.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d29.jpg" alt="ภาพหน้าจอขั้น 15.11 เริ่ม Recheck จากใบเดิม"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 87 / 165</b></footer></section><section class="step" id="s15.12" data-role="OPA" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 12 จาก 14</div>
+ <h2><em>15.12</em> บันทึกผลตรวจซ้ำแยกครั้ง</h2>
+ <div class="grid"><div class="info"><b>พนักงานผลิต</b><small>ผู้ใช้ตัวอย่าง　U-OPA4</small>
+ <p>ตอบข้อที่ระบบกำหนดให้ตรวจซ้ำ ใส่หมายเหตุ แล้วบันทึกผล หากยัง NG ให้ติดตามงานต่อ</p><div class="check"><b>จุดตรวจสอบ</b><br>ระบบเพิ่มบันทึกใหม่ เก็บ NG เดิม และไม่เพิ่มจำนวนใบตรวจของกะ</div></div>
+ <a class="screen" href="images/d31.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d31.jpg" alt="ภาพหน้าจอขั้น 15.12 บันทึกผลตรวจซ้ำแยกครั้ง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 88 / 165</b></footer></section><section class="step" id="s15.13" data-role="PL" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 13 จาก 14</div>
+ <h2><em>15.13</em> ทบทวนก่อนบันทึก Ready</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>หัวหน้าฝ่ายผลิตตรวจผลซ้ำและเงื่อนไขค้าง หากผ่านเกณฑ์จึงกดบันทึกพร้อมใช้และยืนยัน</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจสถานะเครื่องในความพร้อมกะ ปุ่มนี้ไม่สั่งเครื่องจักรและไม่แทนการอนุญาตตามระเบียบโรงงาน</div></div>
+ <a class="screen" href="images/d33.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d33.jpg" alt="ภาพหน้าจอขั้น 15.13 ทบทวนก่อนบันทึก Ready"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 89 / 165</b></footer></section><section class="step" id="s15.14" data-role="PL" data-chapter="15">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 15　/　ความพร้อมกะและการตรวจซ้ำ　 ·　 ขั้น 14 จาก 14</div>
+ <h2><em>15.14</em> ตรวจประวัติข้ามกะ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>เลือกช่วงวันเริ่มกะและตัวกรอง A หรือ B ค้นใบเดิม อ่านผลแรก ประวัติการส่ง และผลซ้ำ</p><div class="check"><b>จุดตรวจสอบ</b><br>กะ B ที่ข้ามเที่ยงคืนยังนับตามวันเริ่มกะ ตรวจผลล่าช้าแยกจากผล NG</div></div>
+ <a class="screen" href="images/r25.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r25.jpg" alt="ภาพหน้าจอขั้น 15.14 ตรวจประวัติข้ามกะ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 90 / 165</b></footer></section><section class="step" id="s16.01" data-role="PL" data-chapter="16">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 16　/　แม่แบบตรวจประจำกะ　 ·　 ขั้น 1 จาก 6</div>
+ <h2><em>16.01</em> ดู Policy ของเครื่องแต่ละประเภท</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>เปิดแม่แบบ Daily Check ตรวจประเภทเครื่อง แม่แบบ กำหนดล่วงหน้า และกฎ Ready อัตโนมัติ</p><div class="check"><b>จุดตรวจสอบ</b><br>เลือกแม่แบบที่ตรงประเภทก่อนทำฉบับใหม่</div></div>
+ <a class="screen" href="images/r24.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r24.jpg" alt="ภาพหน้าจอขั้น 16.01 ดู Policy ของเครื่องแต่ละประเภท"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 91 / 165</b></footer></section><section class="step" id="s16.02" data-role="PL" data-chapter="16">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 16　/　แม่แบบตรวจประจำกะ　 ·　 ขั้น 2 จาก 6</div>
+ <h2><em>16.02</em> สร้างฉบับถัดไป</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>เลือกสร้าง Revision ใหม่ของ DCT-CNC กรอกสรุปการเปลี่ยนแปลงแล้วยืนยัน</p><div class="check"><b>จุดตรวจสอบ</b><br>ระบบคัดลอกข้อเดิมมาเป็นร่าง V2 ใบที่สร้างด้วย V1 ยังอ้างฉบับเดิม</div></div>
+ <a class="screen" href="images/d54.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d54.jpg" alt="ภาพหน้าจอขั้น 16.02 สร้างฉบับถัดไป"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 92 / 165</b></footer></section><section class="step" id="s16.03" data-role="PL" data-chapter="16">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 16　/　แม่แบบตรวจประจำกะ　 ·　 ขั้น 3 จาก 6</div>
+ <h2><em>16.03</em> เพิ่มรายการในร่าง</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>กดแก้ไขรายการตรวจ V2 แล้วเพิ่มข้อ ระบุคำถาม ชนิดผล และช่วงค่าหากเป็นตัวเลข</p><div class="check"><b>จุดตรวจสอบ</b><br>ใช้คำถามที่ผู้ตรวจเข้าใจตรงกันและระบุหน่วยให้ชัด</div></div>
+ <a class="screen" href="images/d56.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d56.jpg" alt="ภาพหน้าจอขั้น 16.03 เพิ่มรายการในร่าง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 93 / 165</b></footer></section><section class="step" id="s16.04" data-role="PL" data-chapter="16">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 16　/　แม่แบบตรวจประจำกะ　 ·　 ขั้น 4 จาก 6</div>
+ <h2><em>16.04</em> กำหนดหลักฐานและบันทึก</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>เลือกบังคับตอบ Critical การอนุญาต N/A และเงื่อนไขแนบรูป NG ตามนโยบาย แล้วบันทึกฉบับร่าง</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจรายการและลำดับในร่างอีกครั้งก่อนส่งทบทวน</div></div>
+ <a class="screen" href="images/d57.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d57.jpg" alt="ภาพหน้าจอขั้น 16.04 กำหนดหลักฐานและบันทึก"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 94 / 165</b></footer></section><section class="step" id="s16.05" data-role="PL" data-chapter="16">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 16　/　แม่แบบตรวจประจำกะ　 ·　 ขั้น 5 จาก 6</div>
+ <h2><em>16.05</em> ส่งฉบับร่างให้ผู้ทบทวน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้าฝ่ายผลิต</b><small>ผู้ใช้ตัวอย่าง　U-PLA</small>
+ <p>กดส่งทบทวน ตรวจรหัสแม่แบบและเลข V2 แล้วกดยืนยัน</p><div class="check"><b>จุดตรวจสอบ</b><br>ผู้จัดทำควรติดตามรายการรอตรวจและแก้ตามความเห็นหากถูกส่งกลับ</div></div>
+ <a class="screen" href="images/d59.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d59.jpg" alt="ภาพหน้าจอขั้น 16.05 ส่งฉบับร่างให้ผู้ทบทวน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 95 / 165</b></footer></section><section class="step" id="s16.06" data-role="AD" data-chapter="16">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 16　/　แม่แบบตรวจประจำกะ　 ·　 ขั้น 6 จาก 6</div>
+ <h2><em>16.06</em> กำหนดวันมีผล</h2>
+ <div class="grid"><div class="info"><b>ผู้ดูแล / ผู้ประเมิน</b><small>ผู้ใช้ตัวอย่าง　U-AD1</small>
+ <p>เปลี่ยนเป็นผู้ทบทวน เปิดทบทวน V2 เลือกอนุมัติเผยแพร่และวันมีผล หรือส่งกลับพร้อมเหตุผล</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจฉบับที่เลือกใช้กับใบใหม่หลังวันมีผล เก็บประวัติใบเดิมไว้</div></div>
+ <a class="screen" href="images/d61.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/d61.jpg" alt="ภาพหน้าจอขั้น 16.06 กำหนดวันมีผล"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 96 / 165</b></footer></section><section class="step" id="s17.01" data-role="AD" data-chapter="17">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 17　/　เอกสาร SOP และ Drawing　 ·　 ขั้น 1 จาก 4</div>
+ <h2><em>17.01</em> ค้นเอกสารที่ใช้กับงาน</h2>
+ <div class="grid"><div class="info"><b>ผู้ดูแล / ผู้ประเมิน</b><small>ผู้ใช้ตัวอย่าง　U-AD1</small>
+ <p>เปิดเอกสาร / SOP / Drawing กรองประเภทและสถานะ ค้นรหัส ชื่อ หรือเครื่องที่เกี่ยวข้อง</p><div class="check"><b>จุดตรวจสอบ</b><br>ดูเลขฉบับและวันมีผลก่อนนำไปอ้างอิง เครื่องหมายร่างแปลว่ายังไม่พร้อมใช้</div></div>
+ <a class="screen" href="images/r28.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r28.jpg" alt="ภาพหน้าจอขั้น 17.01 ค้นเอกสารที่ใช้กับงาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 97 / 165</b></footer></section><section class="step" id="s17.02" data-role="AD" data-chapter="17">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 17　/　เอกสาร SOP และ Drawing　 ·　 ขั้น 2 จาก 4</div>
+ <h2><em>17.02</em> แยกฉบับปัจจุบันจากประวัติ</h2>
+ <div class="grid"><div class="info"><b>ผู้ดูแล / ผู้ประเมิน</b><small>ผู้ใช้ตัวอย่าง　U-AD1</small>
+ <p>เปิด SOP-PRS-002 ตรวจเจ้าของ ฉบับที่มีผลวันนี้ และประวัติการแก้ไข</p><div class="check"><b>จุดตรวจสอบ</b><br>ใบงานที่ออกแล้วคงฉบับที่ผูกไว้ เอกสารตัวอย่างในเดโมไม่ใช่มาตรฐานปฏิบัติงานของโรงงาน</div></div>
+ <a class="screen" href="images/r29.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r29.jpg" alt="ภาพหน้าจอขั้น 17.02 แยกฉบับปัจจุบันจากประวัติ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 98 / 165</b></footer></section><section class="step" id="s17.03" data-role="AD" data-chapter="17">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 17　/　เอกสาร SOP และ Drawing　 ·　 ขั้น 3 จาก 4</div>
+ <h2><em>17.03</em> ลงทะเบียนเอกสารใหม่</h2>
+ <div class="grid"><div class="info"><b>ผู้ดูแล / ผู้ประเมิน</b><small>ผู้ใช้ตัวอย่าง　U-AD1</small>
+ <p>กดเพิ่มเอกสาร ระบุรหัส ประเภท ชื่อและเครื่องที่ใช้ ใส่รายละเอียดและกดสร้างฉบับร่าง</p><div class="check"><b>จุดตรวจสอบ</b><br>เอกสารใหม่เริ่มที่ V1 ตรวจความถูกต้องก่อนส่งทบทวน ให้ใช้เฉพาะไฟล์สมมติ</div></div>
+ <a class="screen" href="images/x6.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x6.jpg" alt="ภาพหน้าจอขั้น 17.03 ลงทะเบียนเอกสารใหม่"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 99 / 165</b></footer></section><section class="step" id="s17.04" data-role="SV" data-chapter="17">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 17　/　เอกสาร SOP และ Drawing　 ·　 ขั้น 4 จาก 4</div>
+ <h2><em>17.04</em> แก้ไขมาตรฐานโดยสร้างฉบับใหม่</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>ที่เอกสารเดิมกดสร้างฉบับใหม่ สรุปสิ่งที่เปลี่ยน แนบ PDF หรือรูปไม่เกิน 8 MB แล้วสร้างร่าง</p><div class="check"><b>จุดตรวจสอบ</b><br>แก้เนื้อหาร่างและส่งทบทวน ให้คนละคนตรวจและกำหนดวันมีผลก่อนเผยแพร่</div></div>
+ <a class="screen" href="images/z1.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/z1.jpg" alt="ภาพหน้าจอขั้น 17.04 แก้ไขมาตรฐานโดยสร้างฉบับใหม่"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 100 / 165</b></footer></section><section class="step" id="s18.01" data-role="ST" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 1 จาก 13</div>
+ <h2><em>18.01</em> แยกยอดคงเหลือกับพร้อมใช้</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>เปิดคลังอะไหล่ ดูกลุ่มต่ำกว่า Min และหมด แล้วตรวจ On-hand, Reserved และ Available</p><div class="check"><b>จุดตรวจสอบ</b><br>พร้อมใช้เท่ากับยอดคงเหลือหักยอดจอง ของกักตรวจ เสีย หรือรอซ่อมไม่รวมในพร้อมใช้</div></div>
+ <a class="screen" href="images/r30.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r30.jpg" alt="ภาพหน้าจอขั้น 18.01 แยกยอดคงเหลือกับพร้อมใช้"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 101 / 165</b></footer></section><section class="step" id="s18.02" data-role="ST" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 2 จาก 13</div>
+ <h2><em>18.02</em> ตรวจรายการก่อนจอง</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>ค้น SP-0002 อ่านสเปก BRG-7014-SP หน่วย และตำแหน่ง Bin ให้ตรงรายการที่ช่างขอ</p><div class="check"><b>จุดตรวจสอบ</b><br>เมื่อพบแล้วเปิดรหัสเพื่อดูยอดจริงและประวัติ ไม่ใช้ยอดกำลังสั่งซื้อแทนของพร้อมจ่าย</div></div>
+ <a class="screen" href="images/x16.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x16.jpg" alt="ภาพหน้าจอขั้น 18.02 ตรวจรายการก่อนจอง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 102 / 165</b></footer></section><section class="step" id="s18.03" data-role="ST" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 3 จาก 13</div>
+ <h2><em>18.03</em> จดยอดตั้งต้นของตัวอย่าง</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>เปิด SP-0002 ตรวจราคา 1,250 บาทต่อชิ้นและดูตารางการจองกับประวัติเคลื่อนไหว</p><div class="check"><b>จุดตรวจสอบ</b><br>ตัวอย่างเริ่มจากคงเหลือ 20 จอง 0 พร้อมใช้ 20 หากยอดต่างให้ตรวจธุรกรรมที่ผ่านมา</div></div>
+ <a class="screen" href="images/r31.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r31.jpg" alt="ภาพหน้าจอขั้น 18.03 จดยอดตั้งต้นของตัวอย่าง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 103 / 165</b></footer></section><section class="step" id="s18.04" data-role="T" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 4 จาก 13</div>
+ <h2><em>18.04</em> ขออะไหล่จากใบงาน</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>ช่างเปิด WO-2612-020 เลือกแท็บอะไหล่ แล้วกดเพิ่มอะไหล่</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจเลขใบงานที่จะรับต้นทุนก่อนเพิ่มรายการ</div></div>
+ <a class="screen" href="images/w21.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w21.jpg" alt="ภาพหน้าจอขั้น 18.04 ขออะไหล่จากใบงาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 104 / 165</b></footer></section><section class="step" id="s18.05" data-role="T" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 5 จาก 13</div>
+ <h2><em>18.05</em> เลือกรหัสให้ตรงสเปก</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>ค้น SP-0002 ในช่องอะไหล่ เทียบชื่อและรุ่นในผลลัพธ์แล้วเลือกรายการ</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้ามีหลายรุ่นให้ตรวจรหัสกับคลังก่อนระบุจำนวน</div></div>
+ <a class="screen" href="images/w23.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w23.jpg" alt="ภาพหน้าจอขั้น 18.05 เลือกรหัสให้ตรงสเปก"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 105 / 165</b></footer></section><section class="step" id="s18.06" data-role="T" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 6 จาก 13</div>
+ <h2><em>18.06</em> จอง 4 ชิ้น</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA5</small>
+ <p>ใส่จำนวน 4 ตรวจตัวอย่างหลังจองแล้วกดจอง ถ้าพร้อมใช้ไม่พอให้ใช้ขออะไหล่เพื่อแสดงส่วนขาด</p><div class="check"><b>จุดตรวจสอบ</b><br>ยอดคงเหลือยัง 20 จอง 4 พร้อมใช้ 16 ต้นทุนยังไม่เกิดจากการจอง</div></div>
+ <a class="screen" href="images/w24.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/w24.jpg" alt="ภาพหน้าจอขั้น 18.06 จอง 4 ชิ้น"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 106 / 165</b></footer></section><section class="step" id="s18.07" data-role="ST" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 7 จาก 13</div>
+ <h2><em>18.07</em> เลือกรายการจองของช่าง</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>คลังเปิด SP-0002 เลื่อนถึงรายการค้างจอง หา WO-2612-020 แล้วเลือกจ่ายจากแถวนั้น</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจว่าเป็นการตัดจากยอดจองของใบงานที่ถูกต้อง</div></div>
+ <a class="screen" href="images/yissuea.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/yissuea.jpg" alt="ภาพหน้าจอขั้น 18.07 เลือกรายการจองของช่าง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 107 / 165</b></footer></section><section class="step" id="s18.08" data-role="ST" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 8 จาก 13</div>
+ <h2><em>18.08</em> จ่ายตามจริง 2 ชิ้น</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>กรอกจำนวน 2 ตรวจผู้รับและเลขใบงาน แล้วกดยืนยันจ่าย</p><div class="check"><b>จุดตรวจสอบ</b><br>คงเหลือ 18 จองค้าง 2 พร้อมใช้ 16 ต้นทุนเบิก 2,500 บาท</div></div>
+ <a class="screen" href="images/yissue.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/yissue.jpg" alt="ภาพหน้าจอขั้น 18.08 จ่ายตามจริง 2 ชิ้น"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 108 / 165</b></footer></section><section class="step" id="s18.09" data-role="ST" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 9 จาก 13</div>
+ <h2><em>18.09</em> หาเลขเบิกก่อนรับคืน</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>เปิดประวัติการเคลื่อนไหวของ SP-0002 หาแถวเบิกของ WO เดิมแล้วกดคืน</p><div class="check"><b>จุดตรวจสอบ</b><br>การคืนต้องอ้างรายการเบิกที่ถูกต้อง ตรวจจำนวนคืนได้สูงสุดก่อนบันทึก</div></div>
+ <a class="screen" href="images/yreturna.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/yreturna.jpg" alt="ภาพหน้าจอขั้น 18.09 หาเลขเบิกก่อนรับคืน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 109 / 165</b></footer></section><section class="step" id="s18.10" data-role="ST" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 10 จาก 13</div>
+ <h2><em>18.10</em> รับคืนสภาพดี 1 ชิ้น</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>ใส่จำนวนคืน 1 ตรวจสภาพและราคาตอนเบิก แล้วกดยืนยันคืน</p><div class="check"><b>จุดตรวจสอบ</b><br>คงเหลือ 19 จองค้าง 2 พร้อมใช้ 17 ต้นทุนลดลง 1,250 บาท</div></div>
+ <a class="screen" href="images/yreturn.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/yreturn.jpg" alt="ภาพหน้าจอขั้น 18.10 รับคืนสภาพดี 1 ชิ้น"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 110 / 165</b></footer></section><section class="step" id="s18.11" data-role="ST" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 11 จาก 13</div>
+ <h2><em>18.11</em> ปล่อยส่วนที่จองไว้แต่ไม่ได้ใช้</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>กลับรายการค้างจอง เลือกปล่อยจองของ RS-0001 ใส่ 2 ชิ้นแล้วยืนยัน</p><div class="check"><b>จุดตรวจสอบ</b><br>ไม่ได้รับของกลับเพิ่ม ยอดจองลดเหลือ 0 และพร้อมใช้กลับเป็น 19</div></div>
+ <a class="screen" href="images/yrelease.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/yrelease.jpg" alt="ภาพหน้าจอขั้น 18.11 ปล่อยส่วนที่จองไว้แต่ไม่ได้ใช้"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 111 / 165</b></footer></section><section class="step" id="s18.12" data-role="ST" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 12 จาก 13</div>
+ <h2><em>18.12</em> กระทบยอดที่คลัง</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>เปิด SP-0002 อีกครั้ง ตรวจ On-hand 19 และ Available 19 แล้วไล่ประวัติทั้งสี่รายการ</p><div class="check"><b>จุดตรวจสอบ</b><br>ยอดลดสุทธิ 1 ชิ้นจากการจ่าย 2 และคืน 1 ยอดจองค้างต้องเป็นศูนย์</div></div>
+ <a class="screen" href="images/yend.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/yend.jpg" alt="ภาพหน้าจอขั้น 18.12 กระทบยอดที่คลัง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 112 / 165</b></footer></section><section class="step" id="s18.13" data-role="SV" data-chapter="18">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 18　/　คลังอะไหล่และต้นทุนใบงาน　 ·　 ขั้น 13 จาก 13</div>
+ <h2><em>18.13</em> กระทบยอดกับใบงาน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>หัวหน้างานเปิดแท็บอะไหล่ของ WO-2612-020 ดูรายการเคลื่อนไหวและต้นทุนสุทธิ</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจยอด 1 ชิ้น × 1,250 บาท ถ้าไม่ตรง ให้เทียบเลขเบิก คืน และสถานะของที่รับคืน</div></div>
+ <a class="screen" href="images/ycost.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/ycost.jpg" alt="ภาพหน้าจอขั้น 18.13 กระทบยอดกับใบงาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 113 / 165</b></footer></section><section class="step" id="s19.01" data-role="ST" data-chapter="19">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 19　/　ขอซื้อ ออก PO และตรวจรับ　 ·　 ขั้น 1 จาก 9</div>
+ <h2><em>19.01</em> แยกคิวคำขอซื้อและใบสั่งซื้อ</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>เปิดขอซื้อ / ใบสั่งซื้อ ดู PR รออนุมัติ PR รอออก PO และ PO ค้างรับ ค้นเลขเดิมก่อนสร้าง</p><div class="check"><b>จุดตรวจสอบ</b><br>PR เป็นคำขอ ส่วน PO ใช้ติดตามผู้ขายและการรับจริง</div></div>
+ <a class="screen" href="images/r32.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r32.jpg" alt="ภาพหน้าจอขั้น 19.01 แยกคิวคำขอซื้อและใบสั่งซื้อ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 114 / 165</b></footer></section><section class="step" id="s19.02" data-role="ST" data-chapter="19">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 19　/　ขอซื้อ ออก PO และตรวจรับ　 ·　 ขั้น 2 จาก 9</div>
+ <h2><em>19.02</em> สร้างและส่งคำขอซื้อ</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>กดสร้างคำขอซื้อ เลือกเติมคลัง ผูกใบงาน หรือจ้างบริการ ระบุหมวดงบ รายการ จำนวน ราคา และเหตุผล แล้วส่งขออนุมัติ</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจยอดประมาณการและเก็บเลข PR การซื้อเติมคลังใช้คนละงบกับการเบิกซ่อม</div></div>
+ <a class="screen" href="images/x7.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/x7.jpg" alt="ภาพหน้าจอขั้น 19.02 สร้างและส่งคำขอซื้อ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 115 / 165</b></footer></section><section class="step" id="s19.03" data-role="MG" data-chapter="19">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 19　/　ขอซื้อ ออก PO และตรวจรับ　 ·　 ขั้น 3 จาก 9</div>
+ <h2><em>19.03</em> พิจารณา PR ที่รออนุมัติ</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>ผู้จัดการเปิดกล่องอนุมัติ เลือก AP-2612-003 ตรวจ PR-261212-001 วงเงิน 28,224 บาทและยอดคงเหลือก่อนอนุมัติ</p><div class="check"><b>จุดตรวจสอบ</b><br>กรณีนี้ใช้คำขอที่เตรียมไว้ เมื่ออนุมัติแล้วงบจะถูกจองเป็น Reserved</div></div>
+ <a class="screen" href="images/z2.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/z2.jpg" alt="ภาพหน้าจอขั้น 19.03 พิจารณา PR ที่รออนุมัติ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 116 / 165</b></footer></section><section class="step" id="s19.04" data-role="ST" data-chapter="19">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 19　/　ขอซื้อ ออก PO และตรวจรับ　 ·　 ขั้น 4 จาก 9</div>
+ <h2><em>19.04</em> เปิด PR ที่อนุมัติแล้ว</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>กลับบทบาทคลัง เปิดแท็บคำขอซื้อ ค้น PR เดิม ตรวจสถานะอนุมัติแล้วและกดออกใบสั่งซื้อ</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้ายังรออนุมัติ ให้ติดตามผู้ตัดสินใจก่อนออก PO</div></div>
+ <a class="screen" href="images/z3.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/z3.jpg" alt="ภาพหน้าจอขั้น 19.04 เปิด PR ที่อนุมัติแล้ว"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 117 / 165</b></footer></section><section class="step" id="s19.05" data-role="ST" data-chapter="19">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 19　/　ขอซื้อ ออก PO และตรวจรับ　 ·　 ขั้น 5 จาก 9</div>
+ <h2><em>19.05</em> ระบุผู้ขายและราคาใน PO</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>เลือกผู้ขาย ตรวจวันที่คาดว่าจะได้รับและราคาต่อหน่วยตามใบเสนอราคา ทวนยอดรวมแล้วกดออก PO</p><div class="check"><b>จุดตรวจสอบ</b><br>ยอดจองงบเปลี่ยนเป็น Commitment ตามใบสั่งซื้อ ตรวจว่าไม่เพิ่มทั้งสองยอดพร้อมกัน</div></div>
+ <a class="screen" href="images/z4.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/z4.jpg" alt="ภาพหน้าจอขั้น 19.05 ระบุผู้ขายและราคาใน PO"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 118 / 165</b></footer></section><section class="step" id="s19.06" data-role="ST" data-chapter="19">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 19　/　ขอซื้อ ออก PO และตรวจรับ　 ·　 ขั้น 6 จาก 9</div>
+ <h2><em>19.06</em> ติดตามรายการค้างรับ</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>เปิดแท็บใบสั่งซื้อ ค้นเลข PR และดู PO ที่เกิดขึ้น ตรวจผู้ขาย จำนวนค้างและกำหนดส่ง</p><div class="check"><b>จุดตรวจสอบ</b><br>ตัวอย่างค้างรับเพิ่มจาก 3 เป็น 4 รายการ ถ้าพบ PO เดิมแล้วไม่ต้องออกซ้ำ</div></div>
+ <a class="screen" href="images/z5.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/z5.jpg" alt="ภาพหน้าจอขั้น 19.06 ติดตามรายการค้างรับ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 119 / 165</b></footer></section><section class="step" id="s19.07" data-role="ST" data-chapter="19">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 19　/　ขอซื้อ ออก PO และตรวจรับ　 ·　 ขั้น 7 จาก 9</div>
+ <h2><em>19.07</em> เปิด PO สำหรับรับงานบางส่วน</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>ตัวอย่างแยกใช้ PO-2611-001 เลือกรับงานบริการ ตรวจยอดสั่ง 30,000 และยอดที่เคยรับ</p><div class="check"><b>จุดตรวจสอบ</b><br>บรรทัดงบก่อนรับมี Actual 20,000 และ Commitment 30,000 บาท</div></div>
+ <a class="screen" href="images/f1.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f1.jpg" alt="ภาพหน้าจอขั้น 19.07 เปิด PO สำหรับรับงานบางส่วน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 120 / 165</b></footer></section><section class="step" id="s19.08" data-role="ST" data-chapter="19">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 19　/　ขอซื้อ ออก PO และตรวจรับ　 ·　 ขั้น 8 จาก 9</div>
+ <h2><em>19.08</em> รับเฉพาะงวดที่ตรวจแล้ว</h2>
+ <div class="grid"><div class="info"><b>เจ้าหน้าที่คลัง</b><small>ผู้ใช้ตัวอย่าง　U-ST1</small>
+ <p>ระบุมูลค่ารับงวดแรก 12,000 บาท ตรวจรายละเอียดแล้วกดบันทึกรับ</p><div class="check"><b>จุดตรวจสอบ</b><br>ยอดค้างรับเหลือ 18,000 บาท ตรวจความเคลื่อนไหวที่บรรทัดงบเดิม</div></div>
+ <a class="screen" href="images/f2.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f2.jpg" alt="ภาพหน้าจอขั้น 19.08 รับเฉพาะงวดที่ตรวจแล้ว"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 121 / 165</b></footer></section><section class="step" id="s19.09" data-role="MG" data-chapter="19">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 19　/　ขอซื้อ ออก PO และตรวจรับ　 ·　 ขั้น 9 จาก 9</div>
+ <h2><em>19.09</em> เทียบงบหลังรับบริการ</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>ผู้จัดการเปิด BL-PRS-EX ตรวจยอด Actual 32,000 และ Commitment 18,000 บาท</p><div class="check"><b>จุดตรวจสอบ</b><br>Available ยังอยู่ที่ 50,000 บาท เพราะเป็นการย้ายยอดจากภาระผูกพันไปต้นทุนจริง</div></div>
+ <a class="screen" href="images/f3.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f3.jpg" alt="ภาพหน้าจอขั้น 19.09 เทียบงบหลังรับบริการ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 122 / 165</b></footer></section><section class="step" id="s20.01" data-role="MG" data-chapter="20">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 20　/　งบประมาณและประมาณการ　 ·　 ขั้น 1 จาก 7</div>
+ <h2><em>20.01</em> เลือกปีงบและขอบเขต</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>เปิดงบประมาณซ่อมบำรุง เลือกปีงบ ช่วงเวลา Cost Center และหมวด ตรวจยอดอนุมัติกับยอดใช้ไป</p><div class="check"><b>จุดตรวจสอบ</b><br>Available = Approved − Actual − Commitment − Reserved ให้เทียบบนช่วงเดียวกัน</div></div>
+ <a class="screen" href="images/r33.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r33.jpg" alt="ภาพหน้าจอขั้น 20.01 เลือกปีงบและขอบเขต"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 123 / 165</b></footer></section><section class="step" id="s20.02" data-role="MG" data-chapter="20">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 20　/　งบประมาณและประมาณการ　 ·　 ขั้น 2 จาก 7</div>
+ <h2><em>20.02</em> ติดตามต้นทางของยอด</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>เลือกบรรทัดงบที่ต้องการ ตรวจรายละเอียดและรายการอ้างอิง WO หรือ PO แล้วดูยอดประมาณการที่เหลือ</p><div class="check"><b>จุดตรวจสอบ</b><br>Forecast = Actual + Commitment + ประมาณการที่ยังเหลือ ใช้คาดการณ์ปลายงวด</div></div>
+ <a class="screen" href="images/r34.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r34.jpg" alt="ภาพหน้าจอขั้น 20.02 ติดตามต้นทางของยอด"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 124 / 165</b></footer></section><section class="step" id="s20.03" data-role="SV" data-chapter="20">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 20　/　งบประมาณและประมาณการ　 ·　 ขั้น 3 จาก 7</div>
+ <h2><em>20.03</em> ส่งเรื่องขอใช้งบจาก WO</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิด WO-2612-023 ของเครื่อง CNC-MC-020 เลือกขอใช้งบสำหรับการจ้างภายนอก</p><div class="check"><b>จุดตรวจสอบ</b><br>ให้คำขออ้างอิงใบงานตรงกับรายการที่จะเกิดค่าใช้จ่าย</div></div>
+ <a class="screen" href="images/f4.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f4.jpg" alt="ภาพหน้าจอขั้น 20.03 ส่งเรื่องขอใช้งบจาก WO"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 125 / 165</b></footer></section><section class="step" id="s20.04" data-role="SV" data-chapter="20">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 20　/　งบประมาณและประมาณการ　 ·　 ขั้น 4 จาก 7</div>
+ <h2><em>20.04</em> เลือกบรรทัดงบที่รับผิดชอบ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เลือก MNT-CNC หมวดจ้างซ่อมภายนอก ตรวจยอดพร้อมใช้ 40,000 บาท</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้าวงเงินไม่พอให้ส่งขออนุมัติ ห้ามเลือกหมวดอื่นเพียงเพราะมียอดเหลือ</div></div>
+ <a class="screen" href="images/f6.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f6.jpg" alt="ภาพหน้าจอขั้น 20.04 เลือกบรรทัดงบที่รับผิดชอบ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 126 / 165</b></footer></section><section class="step" id="s20.05" data-role="SV" data-chapter="20">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 20　/　งบประมาณและประมาณการ　 ·　 ขั้น 5 จาก 7</div>
+ <h2><em>20.05</em> ขออนุมัติกรณีเกินงบ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>ระบุยอด 85,000 บาทและเหตุผล ตรวจผู้พิจารณา แล้วส่งคำขออนุมัติ</p><div class="check"><b>จุดตรวจสอบ</b><br>ใบงานพักรออนุมัติ ใช้เลข AP และ WO ตามต่อที่กล่องอนุมัติ</div></div>
+ <a class="screen" href="images/f7.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f7.jpg" alt="ภาพหน้าจอขั้น 20.05 ขออนุมัติกรณีเกินงบ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 127 / 165</b></footer></section><section class="step" id="s20.06" data-role="MG" data-chapter="20">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 20　/　งบประมาณและประมาณการ　 ·　 ขั้น 6 จาก 7</div>
+ <h2><em>20.06</em> เปิดบรรทัดเพื่อปรับวงเงิน</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>ผู้จัดการเปิด BL-CNC-EX กดปรับงบ +/− หากเป็นการย้ายระหว่างบรรทัดให้ใช้โอนงบแทน</p><div class="check"><b>จุดตรวจสอบ</b><br>ทวนปีงบและหมวดก่อนแก้ ตัวอย่างนี้ฝึกปรับวงเงินเพิ่มโดยผู้มีสิทธิ์</div></div>
+ <a class="screen" href="images/f12.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f12.jpg" alt="ภาพหน้าจอขั้น 20.06 เปิดบรรทัดเพื่อปรับวงเงิน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 128 / 165</b></footer></section><section class="step" id="s20.07" data-role="MG" data-chapter="20">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 20　/　งบประมาณและประมาณการ　 ·　 ขั้น 7 จาก 7</div>
+ <h2><em>20.07</em> บันทึกการเพิ่มงบพร้อมเหตุผล</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>ใส่ยอดเพิ่ม 50,000 บาท ระบุเหตุผล แล้วบันทึก ตรวจประวัติการเปลี่ยนแปลง</p><div class="check"><b>จุดตรวจสอบ</b><br>วงเงินรวมเปลี่ยนเป็น 450,000 บาท ยอดพร้อมใช้ 90,000 บาท ยังต้องตัดสินคำขอเดิม</div></div>
+ <a class="screen" href="images/f13.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f13.jpg" alt="ภาพหน้าจอขั้น 20.07 บันทึกการเพิ่มงบพร้อมเหตุผล"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 129 / 165</b></footer></section><section class="step" id="s21.01" data-role="MG" data-chapter="21">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 21　/　กล่องอนุมัติ　 ·　 ขั้น 1 จาก 2</div>
+ <h2><em>21.01</em> แยกงานที่ต้องตัดสินใจ</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>เปิดกล่องอนุมัติ เลือกรอฉัน กรองประเภท แล้วเปิดเลข AP ที่ตรงเอกสารต้นทาง ผู้ขอติดตามจากที่ฉันส่ง</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจผู้ขอ จำนวนเงินและผู้มีสิทธิ์ หากยอดเป็น Unknown ให้รอข้อมูลหรือส่งกลับพร้อมเหตุผล</div></div>
+ <a class="screen" href="images/r35.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r35.jpg" alt="ภาพหน้าจอขั้น 21.01 แยกงานที่ต้องตัดสินใจ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 130 / 165</b></footer></section><section class="step" id="s21.02" data-role="MG" data-chapter="21">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 21　/　กล่องอนุมัติ　 ·　 ขั้น 2 จาก 2</div>
+ <h2><em>21.02</em> อนุมัติหรือส่งกลับอย่างมีหลักฐาน</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>เปิด AP-2612-004 ตรวจยอดก่อน 90,000 คำขอ 85,000 คงเหลือหลังอนุมัติ 5,000 บาท ระบุความเห็นแล้วตัดสิน</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจสถานะอนุมัติและกลับไปยัง WO-2612-023 เพื่อดูว่างานออกจากรออนุมัติแล้ว</div></div>
+ <a class="screen" href="images/f14.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f14.jpg" alt="ภาพหน้าจอขั้น 21.02 อนุมัติหรือส่งกลับอย่างมีหลักฐาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 131 / 165</b></footer></section><section class="step" id="s22.01" data-role="T" data-chapter="22">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 22　/　Skill Map การอบรมและประเมิน　 ·　 ขั้น 1 จาก 10</div>
+ <h2><em>22.01</em> ดูทักษะของตนเอง</h2>
+ <div class="grid"><div class="info"><b>ช่างซ่อมบำรุง</b><small>ผู้ใช้ตัวอย่าง　U-TA3</small>
+ <p>ช่างเปิด Skill Map & Training ดูทักษะของฉัน เปรียบเทียบระดับกับเป้า และตรวจใบรับรอง การอบรมและประวัติประเมิน</p><div class="check"><b>จุดตรวจสอบ</b><br>แจ้งหัวหน้าหากระดับหรือวันหมดอายุไม่ตรงกับหลักฐาน</div></div>
+ <a class="screen" href="images/r39.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r39.jpg" alt="ภาพหน้าจอขั้น 22.01 ดูทักษะของตนเอง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 132 / 165</b></footer></section><section class="step" id="s22.02" data-role="AD" data-chapter="22">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 22　/　Skill Map การอบรมและประเมิน　 ·　 ขั้น 2 จาก 10</div>
+ <h2><em>22.02</em> อ่านตารางทักษะทั้งทีม</h2>
+ <div class="grid"><div class="info"><b>ผู้ดูแล / ผู้ประเมิน</b><small>ผู้ใช้ตัวอย่าง　U-AD1</small>
+ <p>เลือกช่างและคอลัมน์ทักษะ ตรวจระดับปัจจุบันกับเป้าหมาย และดูรายการใบรับรองใกล้หมดอายุ</p><div class="check"><b>จุดตรวจสอบ</b><br>ใช้ช่องว่างวางแผนพัฒนา ตรวจสิทธิ์และความพร้อมอีกครั้งตอนมอบหมาย</div></div>
+ <a class="screen" href="images/r36.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r36.jpg" alt="ภาพหน้าจอขั้น 22.02 อ่านตารางทักษะทั้งทีม"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 133 / 165</b></footer></section><section class="step" id="s22.03" data-role="SV" data-chapter="22">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 22　/　Skill Map การอบรมและประเมิน　 ·　 ขั้น 3 จาก 10</div>
+ <h2><em>22.03</em> ติดตามแผนพัฒนา</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดแท็บการอบรม เลือกผู้ฝึก ทักษะ ผู้สอน และช่วงเวลา ค้นรายการที่วางแผนไว้แล้วกดเริ่มเมื่อถึงกำหนด</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจว่ารายการย้ายเป็นกำลังอบรมและผู้เรียนเห็นรายการของตน</div></div>
+ <a class="screen" href="images/r37.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r37.jpg" alt="ภาพหน้าจอขั้น 22.03 ติดตามแผนพัฒนา"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 134 / 165</b></footer></section><section class="step" id="s22.04" data-role="SV" data-chapter="22">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 22　/　Skill Map การอบรมและประเมิน　 ·　 ขั้น 4 จาก 10</div>
+ <h2><em>22.04</em> บันทึกว่าอบรมเสร็จ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>หา TR-0001 ของปิยะ กดทำเครื่องหมายเสร็จเมื่อฝึกครบ แล้วดูระดับทักษะอีกครั้ง</p><div class="check"><b>จุดตรวจสอบ</b><br>สถานะอบรมเปลี่ยน แต่ระดับไฮดรอลิกยังเป็น 1 จนกว่าผู้ประเมินยืนยัน</div></div>
+ <a class="screen" href="images/f15.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f15.jpg" alt="ภาพหน้าจอขั้น 22.04 บันทึกว่าอบรมเสร็จ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 135 / 165</b></footer></section><section class="step" id="s22.05" data-role="SV" data-chapter="22">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 22　/　Skill Map การอบรมและประเมิน　 ·　 ขั้น 5 จาก 10</div>
+ <h2><em>22.05</em> เปิดช่องทักษะที่ต้องประเมิน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>ในตาราง เลือกแถว U-TA3 ตัดกับระบบไฮดรอลิก ช่อง 1 → 2 แล้วตรวจข้อมูลรายคน</p><div class="check"><b>จุดตรวจสอบ</b><br>เป้าหมาย 2 ยังไม่ใช่ระดับที่ยืนยันแล้ว</div></div>
+ <a class="screen" href="images/f16.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f16.jpg" alt="ภาพหน้าจอขั้น 22.05 เปิดช่องทักษะที่ต้องประเมิน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 136 / 165</b></footer></section><section class="step" id="s22.06" data-role="SV" data-chapter="22">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 22　/　Skill Map การอบรมและประเมิน　 ·　 ขั้น 6 จาก 10</div>
+ <h2><em>22.06</em> เริ่มคำขอประเมิน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>ตรวจหลักฐานการอบรมและงานที่เกี่ยวข้องในรายละเอียดช่องทักษะ แล้วกดขอประเมิน</p><div class="check"><b>จุดตรวจสอบ</b><br>แบบประเมินต้องแสดงคนและทักษะเดียวกับที่เลือก</div></div>
+ <a class="screen" href="images/f17.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f17.jpg" alt="ภาพหน้าจอขั้น 22.06 เริ่มคำขอประเมิน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 137 / 165</b></footer></section><section class="step" id="s22.07" data-role="SV" data-chapter="22">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 22　/　Skill Map การอบรมและประเมิน　 ·　 ขั้น 7 จาก 10</div>
+ <h2><em>22.07</em> เสนอระดับใหม่พร้อมหลักฐาน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เลือกระดับ 2 ทำได้ด้วยตนเอง อ้าง TR-0001 และใบงานที่เกี่ยวข้อง บันทึกความเห็นแล้วส่งประเมิน</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจเลข AS ที่เข้าคิวผู้ประเมิน ระดับเดิมคงอยู่ระหว่างรอ</div></div>
+ <a class="screen" href="images/f19.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f19.jpg" alt="ภาพหน้าจอขั้น 22.07 เสนอระดับใหม่พร้อมหลักฐาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 138 / 165</b></footer></section><section class="step" id="s22.08" data-role="AD" data-chapter="22">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 22　/　Skill Map การอบรมและประเมิน　 ·　 ขั้น 8 จาก 10</div>
+ <h2><em>22.08</em> เปิดรายการรอประเมิน</h2>
+ <div class="grid"><div class="info"><b>ผู้ดูแล / ผู้ประเมิน</b><small>ผู้ใช้ตัวอย่าง　U-AD1</small>
+ <p>เปลี่ยนเป็น U-AD1 เปิดแท็บการประเมิน เลือก AS-0003 ตรวจผู้ยื่นและหลักฐาน</p><div class="check"><b>จุดตรวจสอบ</b><br>ผู้ประเมินต้องแยกจากผู้ถูกประเมิน ส่งกลับเมื่อต้องการข้อมูลเพิ่มเติม</div></div>
+ <a class="screen" href="images/f20.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f20.jpg" alt="ภาพหน้าจอขั้น 22.08 เปิดรายการรอประเมิน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 139 / 165</b></footer></section><section class="step" id="s22.09" data-role="AD" data-chapter="22">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 22　/　Skill Map การอบรมและประเมิน　 ·　 ขั้น 9 จาก 10</div>
+ <h2><em>22.09</em> ยืนยันระดับที่ประเมินได้</h2>
+ <div class="grid"><div class="info"><b>ผู้ดูแล / ผู้ประเมิน</b><small>ผู้ใช้ตัวอย่าง　U-AD1</small>
+ <p>ทวนระดับเดิม 1 ระดับที่เสนอ 2 และผลงานจริง ระบุผลแล้วกดยืนยันระดับ</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจชื่อผู้ยืนยันและประวัติการเปลี่ยนระดับ</div></div>
+ <a class="screen" href="images/f21.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f21.jpg" alt="ภาพหน้าจอขั้น 22.09 ยืนยันระดับที่ประเมินได้"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 140 / 165</b></footer></section><section class="step" id="s22.10" data-role="AD" data-chapter="22">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 22　/　Skill Map การอบรมและประเมิน　 ·　 ขั้น 10 จาก 10</div>
+ <h2><em>22.10</em> ตรวจผลก่อนนำไปจัดคน</h2>
+ <div class="grid"><div class="info"><b>ผู้ดูแล / ผู้ประเมิน</b><small>ผู้ใช้ตัวอย่าง　U-AD1</small>
+ <p>กลับ Matrix เปิดช่อง U-TA3 ระบบไฮดรอลิกอีกครั้ง ตรวจระดับ 2 และประวัติ</p><div class="check"><b>จุดตรวจสอบ</b><br>เมื่อลงแผนจริงยังต้องดูเวลา ใบรับรอง และระดับขั้นต่ำของแต่ละงาน</div></div>
+ <a class="screen" href="images/f22.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f22.jpg" alt="ภาพหน้าจอขั้น 22.10 ตรวจผลก่อนนำไปจัดคน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 141 / 165</b></footer></section><section class="step" id="s23.01" data-role="SV" data-chapter="23">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 23　/　Kaizen และการปรับมาตรฐาน　 ·　 ขั้น 1 จาก 11</div>
+ <h2><em>23.01</em> ค้นแนวคิดที่กำลังทำ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิด Kaizen เลือกสถานะหรือเจ้าของ ค้นเครื่องและปัญหาซ้ำก่อนเริ่มโครงการ</p><div class="check"><b>จุดตรวจสอบ</b><br>เปิดรายการเก่าเพื่อตรวจผลหรือใช้ปัญหา RCA เป็นจุดเริ่มต้น</div></div>
+ <a class="screen" href="images/r40.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r40.jpg" alt="ภาพหน้าจอขั้น 23.01 ค้นแนวคิดที่กำลังทำ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 142 / 165</b></footer></section><section class="step" id="s23.02" data-role="SV" data-chapter="23">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 23　/　Kaizen และการปรับมาตรฐาน　 ·　 ขั้น 2 จาก 11</div>
+ <h2><em>23.02</em> อ่านความก้าวหน้าโครงการ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิด KZ-2611-001 ตรวจเจ้าของ กำหนดเสร็จ แถบสถานะ และผลวัด</p><div class="check"><b>จุดตรวจสอบ</b><br>ใช้แถบขั้นตอนเลือกงานถัดไป รายการนี้อยู่ช่วงวัดผลและยืนยัน</div></div>
+ <a class="screen" href="images/r41.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r41.jpg" alt="ภาพหน้าจอขั้น 23.02 อ่านความก้าวหน้าโครงการ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 143 / 165</b></footer></section><section class="step" id="s23.03" data-role="SV" data-chapter="23">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 23　/　Kaizen และการปรับมาตรฐาน　 ·　 ขั้น 3 จาก 11</div>
+ <h2><em>23.03</em> กำหนดปัญหาและแผนลงมือ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>จาก PB-0001 เลือกสร้าง Kaizen ระบุเครื่อง ปัญหา ค่าเริ่มต้น หน่วย เป้าหมาย งบ เจ้าของ และกำหนด แล้วเพิ่ม Action</p><div class="check"><b>จุดตรวจสอบ</b><br>ให้แต่ละกิจกรรมมีผู้รับผิดชอบและกำหนดที่ตรวจตามได้</div></div>
+ <a class="screen" href="images/f23.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f23.jpg" alt="ภาพหน้าจอขั้น 23.03 กำหนดปัญหาและแผนลงมือ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 144 / 165</b></footer></section><section class="step" id="s23.04" data-role="SV" data-chapter="23">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 23　/　Kaizen และการปรับมาตรฐาน　 ·　 ขั้น 4 จาก 11</div>
+ <h2><em>23.04</em> สร้างร่างโครงการ</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>ทวนความเชื่อมโยงกับ RCA กิจกรรม และเงินประหยัดคาดการณ์ กดสร้าง Kaizen</p><div class="check"><b>จุดตรวจสอบ</b><br>ติดตามเลข KZ-2612-003 ของตัวอย่างนี้แยกจากโครงการ LED ในหน้าก่อน</div></div>
+ <a class="screen" href="images/f24.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f24.jpg" alt="ภาพหน้าจอขั้น 23.04 สร้างร่างโครงการ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 145 / 165</b></footer></section><section class="step" id="s23.05" data-role="SV" data-chapter="23">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 23　/　Kaizen และการปรับมาตรฐาน　 ·　 ขั้น 5 จาก 11</div>
+ <h2><em>23.05</em> ส่งแผนให้ทบทวน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>กดส่ง Review ตรวจเงื่อนไขงบแล้วยืนยัน โครงการไม่มีงบให้หัวหน้าหรือผู้จัดการทบทวนได้โดยตรง</p><div class="check"><b>จุดตรวจสอบ</b><br>โครงการที่ขอวงเงินต้องติดตามการอนุมัติงบด้วย</div></div>
+ <a class="screen" href="images/f26.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f26.jpg" alt="ภาพหน้าจอขั้น 23.05 ส่งแผนให้ทบทวน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 146 / 165</b></footer></section><section class="step" id="s23.06" data-role="SV" data-chapter="23">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 23　/　Kaizen และการปรับมาตรฐาน　 ·　 ขั้น 6 จาก 11</div>
+ <h2><em>23.06</em> ตัดสินแผนทดลอง</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>ผู้ทบทวนตรวจเป้าหมายและกิจกรรม เลือกอนุมัติแผนหรือส่งกลับ ใส่ความเห็นแล้วกดยืนยัน</p><div class="check"><b>จุดตรวจสอบ</b><br>หลังผ่านการทบทวนจึงเปิดทดลองได้</div></div>
+ <a class="screen" href="images/f28.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f28.jpg" alt="ภาพหน้าจอขั้น 23.06 ตัดสินแผนทดลอง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 147 / 165</b></footer></section><section class="step" id="s23.07" data-role="SV" data-chapter="23">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 23　/　Kaizen และการปรับมาตรฐาน　 ·　 ขั้น 7 จาก 11</div>
+ <h2><em>23.07</em> เริ่มทดลอง</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>กดเริ่มทดลอง ใส่แผนและช่วงวัดผล กดยืนยัน แล้วติดตามกิจกรรมกับเจ้าของ</p><div class="check"><b>จุดตรวจสอบ</b><br>สถานะเปลี่ยนเป็น Trial เก็บหน่วยวัดให้ตรงค่าเริ่มต้น</div></div>
+ <a class="screen" href="images/f30.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f30.jpg" alt="ภาพหน้าจอขั้น 23.07 เริ่มทดลอง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 148 / 165</b></footer></section><section class="step" id="s23.08" data-role="SV" data-chapter="23">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 23　/　Kaizen และการปรับมาตรฐาน　 ·　 ขั้น 8 จาก 11</div>
+ <h2><em>23.08</em> บันทึกผลที่วัดได้</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>กดบันทึกผลวัด เลือกช่วง Baseline, Trial หรือ Verify ใส่ค่ากับหมายเหตุแล้วบันทึก</p><div class="check"><b>จุดตรวจสอบ</b><br>เทียบจำนวนครั้งต่อเดือนบนช่วงเทียบเคียงกัน ตรวจให้ครบก่อนขอยืนยัน</div></div>
+ <a class="screen" href="images/f32.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f32.jpg" alt="ภาพหน้าจอขั้น 23.08 บันทึกผลที่วัดได้"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 149 / 165</b></footer></section><section class="step" id="s23.09" data-role="SV" data-chapter="23">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 23　/　Kaizen และการปรับมาตรฐาน　 ·　 ขั้น 9 จาก 11</div>
+ <h2><em>23.09</em> ขอให้ตรวจยืนยันผล</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>ตรวจ Action ที่ทำเสร็จ ผลวัดก่อนและหลัง และค่าใช้จ่าย แล้วกดขอตรวจยืนยันผล</p><div class="check"><b>จุดตรวจสอบ</b><br>ประสานผู้ตรวจที่ไม่ใช่เจ้าของโครงการให้พิจารณาหลักฐาน</div></div>
+ <a class="screen" href="images/f34.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f34.jpg" alt="ภาพหน้าจอขั้น 23.09 ขอให้ตรวจยืนยันผล"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 150 / 165</b></footer></section><section class="step" id="s23.10" data-role="SV" data-chapter="23">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 23　/　Kaizen และการปรับมาตรฐาน　 ·　 ขั้น 10 จาก 11</div>
+ <h2><em>23.10</em> แยกผลประหยัดจริงจากคาดการณ์</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เลือกผ่านหรือยังไม่ผ่าน ใส่ผลประหยัดที่ยืนยันได้ ค่าใช้จ่ายจริง และเหตุผลก่อนยืนยัน</p><div class="check"><b>จุดตรวจสอบ</b><br>ตัวอย่างคาด 96,000 บาทต่อปี ยืนยัน 84,000 บาทต่อปี ใช้ค่าที่ยืนยันในการรายงานผล</div></div>
+ <a class="screen" href="images/f36.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f36.jpg" alt="ภาพหน้าจอขั้น 23.10 แยกผลประหยัดจริงจากคาดการณ์"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 151 / 165</b></footer></section><section class="step" id="s23.11" data-role="SV" data-chapter="23">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 23　/　Kaizen และการปรับมาตรฐาน　 ·　 ขั้น 11 จาก 11</div>
+ <h2><em>23.11</em> เปลี่ยนผลที่ยืนยันเป็นร่างมาตรฐาน</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>กดสร้างร่างมาตรฐาน เลือก SOP-PRS-002 สรุปจุดเปลี่ยนและเนื้อหาที่เพิ่ม แล้วกดสร้างร่าง</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจ V2 ในเอกสาร ส่งทบทวนและกำหนดวันใช้ก่อนนำไปแทน V1</div></div>
+ <a class="screen" href="images/f40.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/f40.jpg" alt="ภาพหน้าจอขั้น 23.11 เปลี่ยนผลที่ยืนยันเป็นร่างมาตรฐาน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 152 / 165</b></footer></section><section class="step" id="s24.01" data-role="SV" data-chapter="24">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 24　/　รายงานและการตรวจสอบย้อนหลัง　 ·　 ขั้น 1 จาก 10</div>
+ <h2><em>24.01</em> เลือกรายงานให้ตรงคำถาม</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิดรายงาน เลือกหัวข้อ ตั้งช่วงเวลาและพื้นที่ที่มีให้เลือก ตรวจวันข้อมูลก่อนเปิดกราฟหรือส่งออก CSV</p><div class="check"><b>จุดตรวจสอบ</b><br>จดตัวกรองไว้เมื่อต้องเทียบกับ Dashboard บางหน้ารายงานสถานะปัจจุบันแทนช่วงเวลา</div></div>
+ <a class="screen" href="images/r43.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r43.jpg" alt="ภาพหน้าจอขั้น 24.01 เลือกรายงานให้ตรงคำถาม"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 153 / 165</b></footer></section><section class="step" id="s24.02" data-role="MG" data-chapter="24">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 24　/　รายงานและการตรวจสอบย้อนหลัง　 ·　 ขั้น 2 จาก 10</div>
+ <h2><em>24.02</em> ค้นงานค้างอายุมาก</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>เปิดอายุ Backlog เลือกพื้นที่กับประเภทเครื่อง ตรวจงานเปิดและงานไม่มีผู้รับผิดชอบ</p><div class="check"><b>จุดตรวจสอบ</b><br>ใช้วันที่สร้างใบงานนับอายุ ตรวจนิยามงานเปิดก่อนเทียบกับคิว Backlog</div></div>
+ <a class="screen" href="images/r44.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r44.jpg" alt="ภาพหน้าจอขั้น 24.02 ค้นงานค้างอายุมาก"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 154 / 165</b></footer></section><section class="step" id="s24.03" data-role="MG" data-chapter="24">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 24　/　รายงานและการตรวจสอบย้อนหลัง　 ·　 ขั้น 3 จาก 10</div>
+ <h2><em>24.03</em> ตรวจ Downtime และ MTTR</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>เลือกช่วงแล้วกดแท่งของวันที่สนใจ ตรวจเหตุการณ์และ WO ที่เชื่อมกัน</p><div class="check"><b>จุดตรวจสอบ</b><br>ภาพมี 18 เหตุการณ์ แต่ MTTR ใช้ 15 เหตุการณ์ที่เข้าเกณฑ์ ได้ 3 ชม. 40 นาที เหตุเดียวมีหลาย WO ให้นับครั้งเดียว</div></div>
+ <a class="screen" href="images/r45.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r45.jpg" alt="ภาพหน้าจอขั้น 24.03 ตรวจ Downtime และ MTTR"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 155 / 165</b></footer></section><section class="step" id="s24.04" data-role="MG" data-chapter="24">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 24　/　รายงานและการตรวจสอบย้อนหลัง　 ·　 ขั้น 4 จาก 10</div>
+ <h2><em>24.04</em> วัดความตรงเวลาของ PM</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>เปิด PM ตรงเวลา ตรวจช่วงและวันครบกำหนดเดิม เทียบเสร็จตรงเวลา ทำล่าช้า และเลยกำหนด</p><div class="check"><b>จุดตรวจสอบ</b><br>ภาพคิด 202 จาก 236 รอบ ได้ 85.6% การเลื่อนนัดไม่ได้ย้ายวันตั้งต้นวัดผล</div></div>
+ <a class="screen" href="images/r46.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r46.jpg" alt="ภาพหน้าจอขั้น 24.04 วัดความตรงเวลาของ PM"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 156 / 165</b></footer></section><section class="step" id="s24.05" data-role="MG" data-chapter="24">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 24　/　รายงานและการตรวจสอบย้อนหลัง　 ·　 ขั้น 5 จาก 10</div>
+ <h2><em>24.05</em> ค้นเครื่องเสียซ้ำ</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>กำหนดจำนวนครั้งขั้นต่ำและช่วงวัน กรองประเภทเครื่อง ดูจำนวนครั้งและเวลาหยุด</p><div class="check"><b>จุดตรวจสอบ</b><br>ตรวจสถานะ RCA ก่อนเปิดปัญหาใหม่เพื่อไม่ให้ตามซ้ำ</div></div>
+ <a class="screen" href="images/r47.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r47.jpg" alt="ภาพหน้าจอขั้น 24.05 ค้นเครื่องเสียซ้ำ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 157 / 165</b></footer></section><section class="step" id="s24.06" data-role="MG" data-chapter="24">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 24　/　รายงานและการตรวจสอบย้อนหลัง　 ·　 ขั้น 6 จาก 10</div>
+ <h2><em>24.06</em> ตรวจการใช้อะไหล่</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>เลือกช่วงกับพื้นที่ ตรวจมูลค่าเบิก คืน และใช้สุทธิ เปิดรายการเพื่อเทียบเลข WO</p><div class="check"><b>จุดตรวจสอบ</b><br>อย่ารวมยอดซื้อเติมคลังกับยอดเบิกใช้เมื่อสรุปต้นทุนงานซ่อม</div></div>
+ <a class="screen" href="images/r48.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r48.jpg" alt="ภาพหน้าจอขั้น 24.06 ตรวจการใช้อะไหล่"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 158 / 165</b></footer></section><section class="step" id="s24.07" data-role="MG" data-chapter="24">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 24　/　รายงานและการตรวจสอบย้อนหลัง　 ·　 ขั้น 7 จาก 10</div>
+ <h2><em>24.07</em> วิเคราะห์ต้นทุนซ่อม</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>เลือกฐานวันที่ปิด งานเปิด หรือวันที่สร้าง แล้วตรวจค่าแรง อะไหล่ และค่าจ้างภายนอก</p><div class="check"><b>จุดตรวจสอบ</b><br>ถ้ามี Unknown ให้เปิดใบต้นทางเพื่อตรวจข้อมูลก่อนรวม ไม่ตีความเป็นศูนย์</div></div>
+ <a class="screen" href="images/r49.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r49.jpg" alt="ภาพหน้าจอขั้น 24.07 วิเคราะห์ต้นทุนซ่อม"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 159 / 165</b></footer></section><section class="step" id="s24.08" data-role="MG" data-chapter="24">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 24　/　รายงานและการตรวจสอบย้อนหลัง　 ·　 ขั้น 8 จาก 10</div>
+ <h2><em>24.08</em> ดูแนวโน้มงบปลายปี</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>เลือกปีงบและหมวด เทียบวงเงินอนุมัติกับ Forecast ดูส่วนต่างและภาระผูกพัน</p><div class="check"><b>จุดตรวจสอบ</b><br>หากต้องอธิบายยอด ให้เปิดบรรทัดงบและเลข PO หรือ WO ที่สอดคล้องกัน</div></div>
+ <a class="screen" href="images/r50.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r50.jpg" alt="ภาพหน้าจอขั้น 24.08 ดูแนวโน้มงบปลายปี"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 160 / 165</b></footer></section><section class="step" id="s24.09" data-role="MG" data-chapter="24">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 24　/　รายงานและการตรวจสอบย้อนหลัง　 ·　 ขั้น 9 จาก 10</div>
+ <h2><em>24.09</em> หาช่องว่างกำลังคน</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>เปิดความครอบคลุมทักษะ ตรวจทักษะที่มีคนไม่พอและใบรับรองใกล้หมดอายุ</p><div class="check"><b>จุดตรวจสอบ</b><br>ระดับ 2 ทำเองได้ ระดับ 3 สอนได้ ใช้รายชื่อไปวางแผนอบรมและตรวจคิวช่าง</div></div>
+ <a class="screen" href="images/r51.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r51.jpg" alt="ภาพหน้าจอขั้น 24.09 หาช่องว่างกำลังคน"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 161 / 165</b></footer></section><section class="step" id="s24.10" data-role="MG" data-chapter="24">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 24　/　รายงานและการตรวจสอบย้อนหลัง　 ·　 ขั้น 10 จาก 10</div>
+ <h2><em>24.10</em> ค้นผู้ทำรายการใน Audit Log</h2>
+ <div class="grid"><div class="info"><b>ผู้จัดการ / Finance</b><small>ผู้ใช้ตัวอย่าง　U-MG1</small>
+ <p>เลือกช่วงเวลาตามนาฬิกาเดโม ค้นเลขเอกสารแล้วตรวจบทบาท ผู้ทำ และเวลาของเหตุการณ์</p><div class="check"><b>จุดตรวจสอบ</b><br>ไล่ลำดับเหตุการณ์เมื่อตัวเลขหรือสถานะเปลี่ยนหลังสลับบทบาท</div></div>
+ <a class="screen" href="images/r52.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r52.jpg" alt="ภาพหน้าจอขั้น 24.10 ค้นผู้ทำรายการใน Audit Log"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 162 / 165</b></footer></section><section class="step" id="s25.01" data-role="AD" data-chapter="25">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 25　/　ตั้งค่า เวลา และเริ่มใหม่　 ·　 ขั้น 1 จาก 3</div>
+ <h2><em>25.01</em> ตรวจค่าตั้งต้นก่อนเปรียบเทียบ</h2>
+ <div class="grid"><div class="info"><b>ผู้ดูแล / ผู้ประเมิน</b><small>ผู้ใช้ตัวอย่าง　U-AD1</small>
+ <p>เปิดตั้งค่าสมมติฐาน Demo ตรวจชื่อโรงงาน กะ ชั่วโมงสุทธิ อัตราค่าแรง วงเงิน และเกณฑ์ตรงเวลา</p><div class="check"><b>จุดตรวจสอบ</b><br>ชุดตัวอย่างใช้ 10 ชั่วโมงสุทธิต่อช่างต่อกะ และกะ B ข้ามเที่ยงคืน</div></div>
+ <a class="screen" href="images/r57.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r57.jpg" alt="ภาพหน้าจอขั้น 25.01 ตรวจค่าตั้งต้นก่อนเปรียบเทียบ"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 163 / 165</b></footer></section><section class="step" id="s25.02" data-role="AD" data-chapter="25">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 25　/　ตั้งค่า เวลา และเริ่มใหม่　 ·　 ขั้น 2 จาก 3</div>
+ <h2><em>25.02</em> แก้ค่าจำลองด้วยสิทธิ์ Admin</h2>
+ <div class="grid"><div class="info"><b>ผู้ดูแล / ผู้ประเมิน</b><small>ผู้ใช้ตัวอย่าง　U-AD1</small>
+ <p>กดแก้ไขสมมติฐาน จดค่าเดิม ปรับทีละค่าแล้วบันทึก ตรวจผลที่หน้าเกี่ยวข้องและใน Audit Log</p><div class="check"><b>จุดตรวจสอบ</b><br>การเปลี่ยนชั่วโมงสุทธิกระทบกำลังคนทันที ถ้าเพียงต้องการดูให้กดยกเลิก</div></div>
+ <a class="screen" href="images/y0.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/y0.jpg" alt="ภาพหน้าจอขั้น 25.02 แก้ค่าจำลองด้วยสิทธิ์ Admin"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 164 / 165</b></footer></section><section class="step" id="s25.03" data-role="SV" data-chapter="25">
+ <div class="row"><b>PEGASUS <span>Maintenance</span></b><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a></div>
+ <div class="tag">บท 25　/　ตั้งค่า เวลา และเริ่มใหม่　 ·　 ขั้น 3 จาก 3</div>
+ <h2><em>25.03</em> จัดการเวลาและล้างข้อมูลทดลอง</h2>
+ <div class="grid"><div class="info"><b>หัวหน้างาน / Planner</b><small>ผู้ใช้ตัวอย่าง　U-SVA</small>
+ <p>เปิด Demo Center แท็บเวลา เลื่อนเวลาเมื่อต้องการจำลองกะใหม่ ปิดการจำลองข้อผิดพลาดหลังทดสอบ</p><div class="check"><b>จุดตรวจสอบ</b><br>เมื่อต้องเริ่มใหม่ให้เก็บผลก่อน เลือก Reset แล้วพิมพ์ reset เพื่อยืนยัน ข้อมูลและไฟล์ที่ทดลองในเบราว์เซอร์นี้จะถูกล้าง</div></div>
+ <a class="screen" href="images/r56.jpg" target="_blank" rel="noopener"><img loading="lazy" width="1440" height="900" src="images/r56.jpg" alt="ภาพหน้าจอขั้น 25.03 จัดการเวลาและล้างข้อมูลทดลอง"></a></div>
+ <footer><span>คู่มือการใช้งาน　 /　 ข้อมูลสมมติ</span><span class="web">แตะภาพเพื่อดูขนาดเต็ม ↗</span><b>หน้า 165 / 165</b></footer></section></main>
+<script>
+const pick=document.querySelector('#selectRole')
+const cards=Array.from(document.querySelectorAll('.step'))
+function filter(){
+ for(const s of cards)s.hidden=!!pick.value&&s.dataset.role!==pick.value
+ for(const a of document.querySelectorAll('[data-no]')){
+ const first=cards.find(s=>!s.hidden&&s.dataset.chapter===a.dataset.no)
+ a.hidden=!first
+ if(first){a.hash=first.id;a.querySelector('span').textContent=first.querySelector('footer b').textContent.split(' ')[1]}
+ }
+}
+pick.onchange=()=>{filter();location.hash='toc';document.getElementById('toc').scrollIntoView()}
+document.querySelector('#roles').onclick=e=>{if(e.target.closest('a')){pick.value='';filter()}}
+window.onhashchange=()=>{const t=document.getElementById(location.hash.slice(1));if(t&&t.hidden){pick.value='';filter();t.scrollIntoView()}}
+</script></body></html>

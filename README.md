@@ -4,6 +4,8 @@
 
 ทดลองบริหารงานซ่อมบำรุงโรงงานจำลอง 200 เครื่อง 2 กะ ตั้งแต่แจ้งซ่อม วางแผนช่าง ตรวจเครื่อง เบิกอะไหล่ จนถึงตรวจรับและติดตามงบประมาณ
 
+[คู่มือพร้อมภาพ 162 ขั้นตอน](https://nattapol-iot.github.io/pegasus-maintenance-demo/manual/index.html) · [ดาวน์โหลด PDF ภาษาไทย](https://nattapol-iot.github.io/pegasus-maintenance-demo/manual/PEGASUS-Maintenance-TH.pdf)
+
 ## เริ่มทดลอง
 
 1. เปิด [Demo Center](https://nattapol-iot.github.io/pegasus-maintenance-demo/#/demo) แล้วเลือกสถานการณ์ 1 เพื่อทดลองแจ้งซ่อมจนปิดงาน หรือ D เพื่อดูวิธีจัดการผลตรวจ NG
