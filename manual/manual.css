@@ -1,5 +1,6 @@
+@import url('./fonts/sarabun.css');
 *{box-sizing:border-box}
-:root{font:17px/1.55 "Leelawadee UI",Tahoma,system-ui,sans-serif;color:#122f4e;background:#eef3f8}
+:root{font:17px/1.55 Sarabun,Tahoma,system-ui,sans-serif;color:#122f4e;background:#eef3f8}
 body{margin:0}a{color:#005fa7;text-underline-offset:4px}
 [hidden]{display:none!important}
 nav,.row,footer,.numbers{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
@@ -38,7 +39,7 @@ h1{font-size:clamp(32px,5vw,62px);line-height:1.28;letter-spacing:-1px;margin:46
 .toc span{margin-left:auto;color:#446685}
 @media screen and (max-width:850px){
 nav{gap:8px 16px;font-size:15px}
-section{padding:16px;margin:12px 6px;scroll-margin-top:142px}
+section{padding:16px;margin:12px 6px;scroll-margin-top:185px}
 .row,footer{gap:8px;font-size:14px}
 h2{font-size:23px}
 .grid,.role{grid-template-columns:1fr;gap:12px}
@@ -48,6 +49,8 @@ h2{font-size:23px}
 .numbers a{font-size:16px;padding:6px 10px}
 .intro{padding:16px}
 }
+@media screen and (max-width:1020px){nav{gap:6px 10px;padding:8px}section{scroll-margin-top:180px}}
+@media screen and (max-width:500px){select{width:100%}.download{font-size:14px;padding:7px 9px}}
 @page{size:A4 landscape;margin:0}
 @media print{
 .web{display:none}

@@ -2,7 +2,8 @@
 <title>คู่มือการใช้งาน PEGASUS Maintenance</title><link rel="stylesheet" href="manual.css"></head>
 <body><nav class="web"><a href="../guide.html">← คู่มือหลัก</a><a href="#toc">สารบัญ</a><a href="#roles">บทบาท</a>
 <select id="selectRole" aria-label="เลือกบทบาท"><option value="">ทุกบทบาท</option><option value="OPA">พนักงานผลิต</option><option value="PL">หัวหน้าฝ่ายผลิต</option><option value="T">ช่างซ่อมบำรุง</option><option value="SV">หัวหน้างาน / Planner</option><option value="ST">เจ้าหน้าที่คลัง</option><option value="MG">ผู้จัดการ / Finance</option><option value="AD">ผู้ดูแล / ผู้ประเมิน</option></select>
-<a class="download" href="PEGASUS-Maintenance-TH.pdf" download>↓ ดาวน์โหลด PDF</a></nav>
+<a class="download" id="roleDownload" hidden download>↓ PDF บทบาทนี้</a>
+<a class="download" href="PEGASUS-Maintenance-TH.pdf" download>↓ PDF ฉบับเต็ม</a></nav>
 <main><section class="cover"><div class="row"><b>PEGASUS　 /　 MAINTENANCE</b><span>คู่มือภาษาไทย　 ·　 ธันวาคม 2569</span></div>
 <h1>คู่มือการใช้งาน<br>PEGASUS Maintenance</h1>
 <p>ตั้งแต่ตรวจเครื่องก่อนเริ่มกะ จนถึงปิดงานและตรวจต้นทุน</p>
@@ -1154,8 +1155,18 @@
 <script>
 const pick=document.querySelector('#selectRole')
 const cards=Array.from(document.querySelectorAll('.step'))
+const fileByRole={"OPA":"PEGASUS-Operator-TH.pdf","PL":"PEGASUS-Production-Lead-TH.pdf","T":"PEGASUS-Technician-TH.pdf","SV":"PEGASUS-Planner-TH.pdf","ST":"PEGASUS-Store-TH.pdf","MG":"PEGASUS-Manager-TH.pdf","AD":"PEGASUS-Admin-TH.pdf"}
+const download=document.querySelector('#roleDownload')
 function filter(){
+ download.hidden=!pick.value
+ if(pick.value) download.href=fileByRole[pick.value]
+ else download.removeAttribute('href')
  for(const s of cards)s.hidden=!!pick.value&&s.dataset.role!==pick.value
+ const visible=cards.filter(s=>!s.hidden)
+ const offset=pick.value?2:3
+ visible.forEach((s,i)=>{s.querySelector('footer b').textContent='หน้า '+(offset+i+1)+' / '+(offset+visible.length)})
+ document.querySelector('#toc footer span').textContent=pick.value?'ตัวเลขด้านขวาคือหน้าใน PDF บทบาทนี้':'ตัวเลขด้านขวาคือหน้าใน PDF ฉบับเต็ม'
+ document.querySelector('#toc footer b').textContent='หน้า '+offset
  for(const a of document.querySelectorAll('[data-no]')){
  const first=cards.find(s=>!s.hidden&&s.dataset.chapter===a.dataset.no)
  a.hidden=!first

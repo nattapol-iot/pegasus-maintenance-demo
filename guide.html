@@ -7,7 +7,7 @@
 <link rel="icon" href="/pegasus-maintenance-demo/favicon.svg">
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f3f6fa;color:#172b41;font:16px/1.65 system-ui,sans-serif}
+body{margin:0;background:#f3f6fa;color:#172b41;font:16px/1.65 Sarabun,system-ui,sans-serif}
 header{background:#0070c0;color:white}
 header div,nav,main{max-width:1140px;margin:auto;padding:16px clamp(16px,4vw,40px)}
 header div,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
@@ -36,10 +36,17 @@ aside a{font-weight:600}
 aside a[download]{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:8px;background:#0069b5;color:white;text-decoration:none}
 aside a[download]:hover{background:#00467e}
 aside small{margin-right:auto;font-size:15px}
+aside .byRole{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;width:100%;border-top:1px solid #bad8ef;padding-top:14px}
+.byRole select{font:inherit;color:inherit;min-height:46px;max-width:100%;border:1px solid #669ac1;padding:7px 12px;background:white;border-radius:7px;flex:1 1 250px}
+.byRole label{font-weight:600}
+.byRole a[download]{background:white;color:#00528f;border:1px solid #0069b5}
+.byRole a[download]:hover{background:#f3faff}
+@media(max-width:520px){aside a[download],.byRole select{width:100%;justify-content:center}}
 </style>
-  <script type="module" crossorigin src="/pegasus-maintenance-demo/assets/guide-Dr6TwIQV.js"></script>
-  <link rel="modulepreload" crossorigin href="/pegasus-maintenance-demo/assets/preload-helper-DIZtkNPJ.js">
+  <script type="module" crossorigin src="/pegasus-maintenance-demo/assets/guide-C1-SYh3y.js"></script>
+  <link rel="modulepreload" crossorigin href="/pegasus-maintenance-demo/assets/700-B0OJqf6N.js">
   <link rel="modulepreload" crossorigin href="/pegasus-maintenance-demo/assets/marked.esm-qzHDuxX2.js">
+  <link rel="stylesheet" crossorigin href="/pegasus-maintenance-demo/assets/700-DssjqmZM.css">
 </head>
 <body>
 <header><div><img width="32" height="32" src="/pegasus-maintenance-demo/favicon.svg" alt=""><strong>PEGASUS Maintenance</strong><a href="./#/demo">เปิด Demo Center ↗</a></div></header>
@@ -47,7 +54,9 @@ aside small{margin-right:auto;font-size:15px}
 <aside aria-label="คู่มือฉบับภาพประกอบ">
 <a href="./manual/index.html">คู่มือทีละขั้นตอนพร้อมภาพหน้าจอ ↗</a>
 <small>25 บท · 7 บทบาท · 165 หน้า</small>
-<a download href="./manual/PEGASUS-Maintenance-TH.pdf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>ดาวน์โหลด PDF (26.7 MB)</a>
+<a download href="./manual/PEGASUS-Maintenance-TH.pdf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>ดาวน์โหลด PDF ฉบับเต็ม (26.8 MB)</a>
+<div class="byRole"><label for="roleFile">คู่มือเฉพาะบทบาท</label>
+<select id="roleFile"></select><a download id="rolePdf">↓ ดาวน์โหลด PDF ตามบทบาท</a></div>
 </aside>
 <main><article></article><footer></footer></main>
 </body></html>
