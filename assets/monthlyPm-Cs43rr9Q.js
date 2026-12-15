@@ -1,0 +1,1 @@
+import{aK as i,aD as r,a7 as c,ak as m,aL as u}from"./index-Bv044POn.js";function g(e,o,s){const l=i(e),a=o.filter(t=>t.status!=="cancelled"&&r(t.originalDue)===s&&(t.status==="completed"||!c(m(t.originalDue,e.config.pmGraceDays),l))),n=a.filter(t=>u(e,t)===!0).length;return{rows:a,onTime:n,population:a.length,pct:a.length?n/a.length*100:null}}export{g as m};

@@ -1,0 +1,1 @@
+import{r as n}from"./index-Bv044POn.js";function c(){const r=n.useRef(null),e=n.useRef(null);function o(s){window.matchMedia("(max-width: 47.999rem)").matches&&requestAnimationFrame(()=>{const t=s==="controls"?r.current:e.current;t&&(t.focus({preventScroll:!0}),t.scrollIntoView({block:"start",behavior:"instant"}))})}return{controls:r,results:e,reveal:o}}export{c as u};
